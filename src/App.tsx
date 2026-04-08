@@ -410,7 +410,7 @@ function Solid({
 
       <Html transform center position={[0, 0, 0]} scale={0.5} style={{ pointerEvents: 'none' }}>
         <div 
-          className="w-[480px] flex flex-col pointer-events-none shadow-2xl"
+          className="w-[480px] flex flex-col pointer-events-none rounded-[2rem] overflow-hidden shadow-2xl"
           style={{ transform: 'translateY(122px)' }}
         >
           <div className={`backdrop-blur-md border border-b-0 p-6 rounded-t-[2rem] ${cardShellClass}`}>

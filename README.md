@@ -23,7 +23,7 @@ The app renders every Johnson solid in a single 3D scene, colors faces by inferr
 
 - React 19
 - TypeScript
-- Vite 6
+- Vite 8
 - Three.js
 - React Three Fiber
 - Drei
@@ -87,7 +87,7 @@ The result is used both in the live UI and in SVG export.
 
 ### Prerequisites
 
-- Node.js 20+ recommended
+- Node.js 20.19+ recommended
 - npm
 
 ### Install
@@ -226,7 +226,7 @@ Recommended repository settings for an open-source default branch:
 ## Notes
 
 - No runtime environment variables are required to run the current application locally.
-- Use Node.js 20 or newer. The repository also includes [.nvmrc](.nvmrc) for local version alignment.
+- Use Node.js 20.19 or newer. The repository also includes [.nvmrc](.nvmrc) for local version alignment.
 
 ## License / Data Attribution
 
