@@ -27,6 +27,7 @@
 - npm run dev starts the app on port 3000 and binds to 0.0.0.0.
 - npm run clean uses rm -rf dist, which is shell-specific and works best in WSL or Git Bash on Windows.
 - GitHub Actions workflows live under .github/workflows.
+- Put temporary or scratch files under tmp/ in the project root rather than using OS-level temp directories.
 
 ## Verified validation flow
 - Always run npm install before trying to build or validate if dependencies may be missing.

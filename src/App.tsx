@@ -113,7 +113,6 @@ function NetViewer({
 function Solid({ 
   data, 
   position, 
-  onSelect,
   onClick, 
   onRotationCommit,
   isHovered, 
@@ -134,7 +133,6 @@ function Solid({
 }: { 
   data: SolidData; 
   position: [number, number, number]; 
-  onSelect: () => void;
   onClick: () => void; 
   onRotationCommit: (quaternion: THREE.Quaternion) => void;
   isHovered: boolean; 
@@ -283,8 +281,12 @@ function Solid({
   }, [storedQuaternion, targetQuat]);
 
   const handlePointerDown = (e: any) => {
+    if (e.button !== 0) {
+      return;
+    }
+
+    onClick();
     e.stopPropagation();
-    onSelect();
     e.target.setPointerCapture(e.pointerId);
     setIsDragging(true);
     onDragChange?.(true);
@@ -324,9 +326,6 @@ function Solid({
 
   const handleSolidClick = (e: any) => {
     e.stopPropagation();
-    if (!isSelected || dragDistance.current < 5) {
-      onClick();
-    }
   };
 
   useFrame((_state, delta) => {
@@ -530,6 +529,31 @@ export default function App() {
         controls.removeEventListener('controlend', handleEnd);
       };
     }
+  }, []);
+
+  useEffect(() => {
+    const container = canvasContainerRef.current;
+    if (!container) {
+      return;
+    }
+
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+
+      const controls = cameraControlsRef.current;
+      if (!controls) {
+        return;
+      }
+
+      const zoomStep = event.deltaY > 0 ? -6 : 6;
+      controls.dolly(zoomStep, true);
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      container.removeEventListener('wheel', handleWheel);
+    };
   }, []);
 
   const activeThemePresetId = useMemo(() => {
@@ -809,7 +833,11 @@ export default function App() {
       )}
 
       {/* 3D Canvas */}
-      <div ref={canvasContainerRef} className="absolute inset-0 z-0">
+      <div
+        ref={canvasContainerRef}
+        className="absolute inset-0 z-0"
+        style={{ touchAction: 'none' }}
+      >
         {showScene && (
           <Canvas
             camera={{ position: [0, 0, 110], fov: 45 }}
@@ -834,9 +862,9 @@ export default function App() {
               minAzimuthAngle={0}
               maxAzimuthAngle={0}
               mouseButtons={{ 
-                left: 0,
+                left: draggingSolidId ? 0 : 2,
                 right: draggingSolidId ? 0 : 2,
-                wheel: 8,
+                wheel: 0,
                 middle: draggingSolidId ? 0 : 8
               }}
               touches={{ 
@@ -862,12 +890,11 @@ export default function App() {
                     key={solid.id} 
                     data={solid} 
                     position={position} 
-                    onSelect={() => setSelectedSolidId(solid.id)}
-                    isHovered={hoveredSolidId === solid.id}
+                    isHovered={draggingSolidId === null && hoveredSolidId === solid.id}
                     isSelected={selectedSolidId === solid.id}
                     isDraggingActive={draggingSolidId === solid.id}
                     onHover={(isHovered) => {
-                      if (!isDraggingCanvasRef.current) {
+                      if (!isDraggingCanvasRef.current && draggingSolidId === null) {
                         setHoveredSolidId(isHovered ? solid.id : null);
                       }
                     }}
@@ -879,6 +906,10 @@ export default function App() {
 
                         return current === solid.id ? null : current;
                       });
+
+                      if (active) {
+                        setHoveredSolidId(null);
+                      }
                     }}
                     onRotationCommit={(quaternion) => {
                       setStoredRotations((current) => ({
