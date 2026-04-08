@@ -212,6 +212,11 @@ Before production deployment can succeed, configure the following repository sec
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account identifier.
 - `CLOUDFLARE_PAGES_PROJECT_NAME` — GitHub repository variable containing the Cloudflare Pages project name.
 
+To enable the CodeQL workflow result upload:
+
+- enable GitHub code scanning in the repository settings,
+- set the repository variable `ENABLE_CODE_SCANNING=true`.
+
 Recommended repository settings for an open-source default branch:
 
 - require the `CI / Validate` check before merging,

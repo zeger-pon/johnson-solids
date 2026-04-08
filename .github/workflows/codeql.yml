@@ -16,6 +16,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze
+    if: ${{ vars.ENABLE_CODE_SCANNING == 'true' }}
     runs-on: ubuntu-latest
 
     strategy:
