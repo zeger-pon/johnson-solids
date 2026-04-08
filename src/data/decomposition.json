@@ -1,0 +1,4433 @@
+[
+  {
+    "solidId": "J1",
+    "name": "Square Pyramid (J1)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_4_1",
+        "kind": "core",
+        "faces": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J2",
+    "name": "Pentagonal Pyramid (J2)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "core_5_1",
+        "kind": "core",
+        "faces": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J3",
+    "name": "Triangular Cupola (J3)",
+    "components": [
+      {
+        "id": "core_6_0",
+        "kind": "core",
+        "faces": [
+          7
+        ]
+      },
+      {
+        "id": "cupola_6_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          4,
+          5,
+          6,
+          1,
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J4",
+    "name": "Square Cupola (J4)",
+    "components": [
+      {
+        "id": "core_8_0",
+        "kind": "core",
+        "faces": [
+          9
+        ]
+      },
+      {
+        "id": "cupola_8_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          5,
+          6,
+          3,
+          4,
+          1,
+          2,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J5",
+    "name": "Pentagonal Cupola (J5)",
+    "components": [
+      {
+        "id": "core_10_0",
+        "kind": "core",
+        "faces": [
+          11
+        ]
+      },
+      {
+        "id": "cupola_10_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          5,
+          6,
+          4,
+          10,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J6",
+    "name": "Pentagonal Rotunda (J6)",
+    "components": [
+      {
+        "id": "core_10_0",
+        "kind": "core",
+        "faces": [
+          16
+        ]
+      },
+      {
+        "id": "rotunda_10_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          11,
+          12,
+          10,
+          1,
+          8,
+          9,
+          2,
+          3,
+          4,
+          6,
+          15,
+          5,
+          7,
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J7",
+    "name": "Elongated Triangular Pyramid (J7)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          6,
+          5
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_3_2",
+        "kind": "core",
+        "faces": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J8",
+    "name": "Elongated Square Pyramid (J8)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          5,
+          8,
+          7,
+          6
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_4_2",
+        "kind": "core",
+        "faces": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J9",
+    "name": "Elongated Pentagonal Pyramid (J9)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          5,
+          9,
+          6,
+          8,
+          7
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "core_5_2",
+        "kind": "core",
+        "faces": [
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J10",
+    "name": "Gyroelongated Square Pyramid (J10)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "antiprism_3_1",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          7,
+          1,
+          6,
+          2,
+          5,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "core_4_2",
+        "kind": "core",
+        "faces": [
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J11",
+    "name": "Gyroelongated Pentagonal Pyramid (J11)",
+    "components": [
+      {
+        "id": "pyramid_5_0",
+        "kind": "pyramid",
+        "faces": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "id": "antiprism_5_1",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J12",
+    "name": "Triangular Dipyramid (J12)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J13",
+    "name": "Pentagonal Dipyramid (J13)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          2,
+          5,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J14",
+    "name": "Elongated Triangular Dipyramid (J14)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J15",
+    "name": "Elongated Square Dipyramid (J15)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          8,
+          9,
+          11,
+          10
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          2,
+          4,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J16",
+    "name": "Elongated Pentagonal Dipyramid (J16)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          10,
+          11,
+          14,
+          12,
+          13
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J17",
+    "name": "Gyroelongated Square Dipyramid (J17)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "id": "antiprism_3_2",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          7,
+          1,
+          6,
+          2,
+          5,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J18",
+    "name": "Elongated Triangular Cupola (J18)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          9,
+          5,
+          8,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          10,
+          11,
+          12,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "core_6_2",
+        "kind": "core",
+        "faces": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J19",
+    "name": "Elongated Square Cupola (J19)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          11,
+          5,
+          10,
+          6,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          13,
+          14,
+          3,
+          12,
+          1,
+          16,
+          15,
+          2
+        ]
+      },
+      {
+        "id": "core_8_2",
+        "kind": "core",
+        "faces": [
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J20",
+    "name": "Elongated Pentagonal Cupola (J20)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          5,
+          14,
+          6,
+          13,
+          7,
+          12,
+          8,
+          11,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          15,
+          16,
+          4,
+          20,
+          1,
+          19,
+          17,
+          18,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J21",
+    "name": "Elongated Pentagonal Rotunda (J21)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          10,
+          19,
+          11,
+          18,
+          12,
+          17,
+          13,
+          16,
+          14,
+          15
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          21,
+          22,
+          20,
+          1,
+          8,
+          9,
+          2,
+          3,
+          4,
+          6,
+          25,
+          23,
+          24,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          26
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J22",
+    "name": "Gyroelongated Triangular Cupola (J22)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          15,
+          1,
+          14,
+          2,
+          13,
+          3,
+          12,
+          4,
+          11,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          6,
+          16,
+          17,
+          18,
+          7,
+          9,
+          8
+        ]
+      },
+      {
+        "id": "core_6_2",
+        "kind": "core",
+        "faces": [
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J23",
+    "name": "Gyroelongated Square Cupola (J23)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          19,
+          1,
+          18,
+          2,
+          17,
+          3,
+          16,
+          4,
+          15,
+          5,
+          14,
+          6,
+          13,
+          7,
+          12
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          8,
+          21,
+          22,
+          11,
+          20,
+          9,
+          24,
+          23,
+          10
+        ]
+      },
+      {
+        "id": "core_8_2",
+        "kind": "core",
+        "faces": [
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J24",
+    "name": "Gyroelongated Pentagonal Cupola (J24)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          21,
+          4,
+          20,
+          5,
+          19,
+          6,
+          18,
+          7,
+          17,
+          8,
+          16,
+          9,
+          15
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          10,
+          25,
+          26,
+          14,
+          30,
+          11,
+          29,
+          27,
+          28,
+          13,
+          12
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J25",
+    "name": "Gyroelongated Pentagonal Rotunda (J25)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          29,
+          1,
+          28,
+          2,
+          27,
+          3,
+          26,
+          4,
+          25,
+          5,
+          24,
+          6,
+          23,
+          7,
+          22,
+          8,
+          21,
+          9,
+          20
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          10,
+          31,
+          32,
+          30,
+          11,
+          18,
+          19,
+          12,
+          13,
+          14,
+          16,
+          35,
+          33,
+          34,
+          17,
+          15
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          36
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J26",
+    "name": "Gyrobifastigium (J26)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "prism_4_1",
+        "kind": "prism",
+        "faces": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": "core_3_2",
+        "kind": "core",
+        "faces": [
+          0
+        ]
+      },
+      {
+        "id": "core_3_3",
+        "kind": "core",
+        "faces": [
+          1
+        ]
+      },
+      {
+        "id": "core_3_4",
+        "kind": "core",
+        "faces": [
+          2
+        ]
+      },
+      {
+        "id": "core_3_5",
+        "kind": "core",
+        "faces": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J27",
+    "name": "Triangular Orthobicupola (J27)",
+    "components": [
+      {
+        "id": "cupola_3_0",
+        "kind": "cupola",
+        "faces": [
+          0,
+          8,
+          9,
+          10,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cupola_3_1",
+        "kind": "cupola",
+        "faces": [
+          4,
+          11,
+          12,
+          13,
+          5,
+          7,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J28",
+    "name": "Square Orthobicupola (J28)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          4,
+          7,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J29",
+    "name": "Square Gyrobicupola (J29)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          4,
+          7,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J30",
+    "name": "Pentagonal Orthobicupola (J30)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          20,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          21,
+          15,
+          16,
+          17,
+          18,
+          19,
+          5,
+          9,
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J31",
+    "name": "Pentagonal Gyrobicupola (J31)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          20,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          21,
+          15,
+          16,
+          17,
+          18,
+          19,
+          5,
+          9,
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J32",
+    "name": "Pentagonal Orthocupolarotunda (J32)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          20,
+          15,
+          16,
+          17,
+          18,
+          19,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          21,
+          5,
+          7,
+          9,
+          11,
+          13,
+          22,
+          23,
+          24,
+          25,
+          26,
+          6,
+          14,
+          8,
+          10,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J33",
+    "name": "Pentagonal Gyrocupolarotunda (J33)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          20,
+          15,
+          16,
+          17,
+          18,
+          19,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          21,
+          5,
+          7,
+          9,
+          11,
+          13,
+          22,
+          23,
+          24,
+          25,
+          26,
+          6,
+          14,
+          8,
+          10,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J34",
+    "name": "Pentagonal Orthobirotunda (J34)",
+    "components": [
+      {
+        "id": "rotunda_5_0",
+        "kind": "rotunda",
+        "faces": [
+          20,
+          0,
+          2,
+          4,
+          6,
+          8,
+          21,
+          22,
+          23,
+          24,
+          25,
+          1,
+          9,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          26,
+          10,
+          12,
+          14,
+          16,
+          18,
+          27,
+          28,
+          29,
+          30,
+          31,
+          11,
+          19,
+          13,
+          15,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J35",
+    "name": "Elongated Triangular Orthobicupola (J35)",
+    "components": [
+      {
+        "id": "cupola_3_0",
+        "kind": "cupola",
+        "faces": [
+          0,
+          8,
+          9,
+          10,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cupola_3_1",
+        "kind": "cupola",
+        "faces": [
+          4,
+          11,
+          12,
+          13,
+          5,
+          7,
+          6
+        ]
+      },
+      {
+        "id": "prism_4_2",
+        "kind": "prism",
+        "faces": [
+          14,
+          19,
+          15,
+          18,
+          16,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J36",
+    "name": "Elongated Triangular Gyrobicupola (J36)",
+    "components": [
+      {
+        "id": "cupola_3_0",
+        "kind": "cupola",
+        "faces": [
+          0,
+          8,
+          9,
+          10,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cupola_3_1",
+        "kind": "cupola",
+        "faces": [
+          4,
+          11,
+          12,
+          13,
+          5,
+          7,
+          6
+        ]
+      },
+      {
+        "id": "prism_4_2",
+        "kind": "prism",
+        "faces": [
+          14,
+          19,
+          15,
+          18,
+          16,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J37",
+    "name": "Elongated Square Gyrobicupola (J37)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          10,
+          8,
+          9,
+          11,
+          12,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          15,
+          13,
+          14,
+          17,
+          16,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "prism_4_2",
+        "kind": "prism",
+        "faces": [
+          18,
+          19,
+          25,
+          20,
+          24,
+          21,
+          23,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J38",
+    "name": "Elongated Pentagonal Orthobicupola (J38)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          30,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          31,
+          15,
+          16,
+          17,
+          18,
+          19,
+          5,
+          9,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "prism_4_2",
+        "kind": "prism",
+        "faces": [
+          20,
+          29,
+          21,
+          28,
+          22,
+          27,
+          23,
+          26,
+          24,
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J39",
+    "name": "Elongated Pentagonal Gyrobicupola (J39)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          30,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          31,
+          15,
+          16,
+          17,
+          18,
+          19,
+          5,
+          9,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "prism_4_2",
+        "kind": "prism",
+        "faces": [
+          20,
+          29,
+          21,
+          28,
+          22,
+          27,
+          23,
+          26,
+          24,
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J40",
+    "name": "Elongated Pentagonal Orthocupolarotunda (J40)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          24,
+          23,
+          25,
+          22,
+          26,
+          21,
+          27,
+          20,
+          28,
+          29
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          15,
+          16,
+          4,
+          30,
+          1,
+          19,
+          17,
+          18,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          5,
+          32,
+          33,
+          31,
+          6,
+          13,
+          14,
+          7,
+          8,
+          9,
+          11,
+          36,
+          34,
+          35,
+          12,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J41",
+    "name": "Elongated Pentagonal Gyrocupolarotunda (J41)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          24,
+          23,
+          25,
+          22,
+          26,
+          21,
+          27,
+          20,
+          28,
+          29
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          15,
+          16,
+          4,
+          30,
+          1,
+          19,
+          17,
+          18,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          5,
+          32,
+          33,
+          31,
+          6,
+          13,
+          14,
+          7,
+          8,
+          9,
+          11,
+          36,
+          34,
+          35,
+          12,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J42",
+    "name": "Elongated Pentagonal Orthobirotunda (J42)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          20,
+          29,
+          21,
+          28,
+          22,
+          27,
+          23,
+          26,
+          24,
+          25
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          31,
+          32,
+          30,
+          1,
+          8,
+          9,
+          2,
+          3,
+          4,
+          6,
+          35,
+          33,
+          34,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          10,
+          37,
+          38,
+          36,
+          11,
+          18,
+          19,
+          12,
+          13,
+          14,
+          16,
+          41,
+          39,
+          40,
+          17,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J43",
+    "name": "Elongated Pentagonal Gyrobirotunda (J43)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          20,
+          29,
+          21,
+          28,
+          22,
+          27,
+          23,
+          26,
+          24,
+          25
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          31,
+          32,
+          30,
+          1,
+          8,
+          9,
+          2,
+          3,
+          4,
+          6,
+          35,
+          33,
+          34,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          10,
+          37,
+          38,
+          36,
+          11,
+          18,
+          19,
+          12,
+          13,
+          14,
+          16,
+          41,
+          39,
+          40,
+          17,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J44",
+    "name": "Gyroelongated Triangular Bicupola (J44)",
+    "components": [
+      {
+        "id": "cupola_3_0",
+        "kind": "cupola",
+        "faces": [
+          0,
+          20,
+          21,
+          22,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cupola_3_1",
+        "kind": "cupola",
+        "faces": [
+          4,
+          23,
+          24,
+          25,
+          5,
+          7,
+          6
+        ]
+      },
+      {
+        "id": "antiprism_3_2",
+        "kind": "antiprism",
+        "faces": [
+          8,
+          19,
+          9,
+          18,
+          10,
+          17,
+          11,
+          16,
+          12,
+          15,
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J45",
+    "name": "Gyroelongated Square Bicupola (J45)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          4,
+          7,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "antiprism_3_2",
+        "kind": "antiprism",
+        "faces": [
+          8,
+          23,
+          9,
+          22,
+          10,
+          21,
+          11,
+          20,
+          12,
+          19,
+          13,
+          18,
+          14,
+          17,
+          15,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J46",
+    "name": "Gyroelongated Pentagonal Bicupola (J46)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          40,
+          30,
+          31,
+          32,
+          33,
+          34,
+          0,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          41,
+          35,
+          36,
+          37,
+          38,
+          39,
+          5,
+          9,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "antiprism_3_2",
+        "kind": "antiprism",
+        "faces": [
+          10,
+          29,
+          11,
+          28,
+          12,
+          27,
+          13,
+          26,
+          14,
+          25,
+          15,
+          24,
+          16,
+          23,
+          17,
+          22,
+          18,
+          21,
+          19,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J47",
+    "name": "Gyroelongated Pentagonal Cupolarotunda (J47)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          27,
+          26,
+          28,
+          25,
+          29,
+          24,
+          30,
+          23,
+          31,
+          22,
+          32,
+          21,
+          33,
+          20,
+          34,
+          19,
+          15,
+          18,
+          16,
+          17
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          0,
+          35,
+          36,
+          4,
+          40,
+          1,
+          39,
+          37,
+          38,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          5,
+          42,
+          43,
+          41,
+          6,
+          13,
+          14,
+          7,
+          8,
+          9,
+          11,
+          46,
+          44,
+          45,
+          12,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J48",
+    "name": "Gyroelongated Pentagonal Birotunda (J48)",
+    "components": [
+      {
+        "id": "antiprism_3_0",
+        "kind": "antiprism",
+        "faces": [
+          32,
+          31,
+          33,
+          30,
+          34,
+          29,
+          35,
+          28,
+          36,
+          27,
+          37,
+          26,
+          38,
+          25,
+          39,
+          24,
+          20,
+          23,
+          21,
+          22
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          41,
+          42,
+          40,
+          1,
+          8,
+          9,
+          2,
+          3,
+          4,
+          6,
+          45,
+          43,
+          44,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "rotunda_5_2",
+        "kind": "rotunda",
+        "faces": [
+          10,
+          47,
+          48,
+          46,
+          11,
+          18,
+          19,
+          12,
+          13,
+          14,
+          16,
+          51,
+          49,
+          50,
+          17,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J49",
+    "name": "Augmented Triangular Prism (J49)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "id": "core_3_2",
+        "kind": "core",
+        "faces": [
+          3
+        ]
+      },
+      {
+        "id": "core_3_3",
+        "kind": "core",
+        "faces": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J50",
+    "name": "Biaugmented Triangular Prism (J50)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "prism_3_2",
+        "kind": "prism",
+        "faces": [
+          3,
+          10,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J51",
+    "name": "Triaugmented Triangular Prism (J51)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "core_3_3",
+        "kind": "core",
+        "faces": [
+          5
+        ]
+      },
+      {
+        "id": "core_3_4",
+        "kind": "core",
+        "faces": [
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J52",
+    "name": "Augmented Pentagonal Prism (J52)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          7,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_5_2",
+        "kind": "core",
+        "faces": [
+          8
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J53",
+    "name": "Biaugmented Pentagonal Prism (J53)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J54",
+    "name": "Augmented Hexagonal Prism (J54)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          4,
+          8,
+          5,
+          7,
+          6
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_6_2",
+        "kind": "core",
+        "faces": [
+          9
+        ]
+      },
+      {
+        "id": "core_6_3",
+        "kind": "core",
+        "faces": [
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J55",
+    "name": "Parabiaugmented Hexagonal Prism (J55)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "prism_4_1",
+        "kind": "prism",
+        "faces": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "pyramid_3_3",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "core_6_4",
+        "kind": "core",
+        "faces": [
+          12
+        ]
+      },
+      {
+        "id": "core_6_5",
+        "kind": "core",
+        "faces": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J56",
+    "name": "Metabiaugmented Hexagonal Prism (J56)",
+    "components": [
+      {
+        "id": "prism_4_0",
+        "kind": "prism",
+        "faces": [
+          8,
+          11,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "core_6_3",
+        "kind": "core",
+        "faces": [
+          10,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J57",
+    "name": "Triaugmented Hexagonal Prism (J57)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "prism_6_3",
+        "kind": "prism",
+        "faces": [
+          12,
+          15,
+          16,
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J58",
+    "name": "Augmented Dodecahedron (J58)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "core_5_1",
+        "kind": "core",
+        "faces": [
+          5,
+          9,
+          10,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14,
+          13,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J59",
+    "name": "Parabiaugmented Dodecahedron (J59)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "core_5_2",
+        "kind": "core",
+        "faces": [
+          10,
+          13,
+          14,
+          11,
+          12,
+          15,
+          18,
+          16,
+          17,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J60",
+    "name": "Metabiaugmented Dodecahedron (J60)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "core_5_2",
+        "kind": "core",
+        "faces": [
+          10,
+          13,
+          14,
+          11,
+          12,
+          15,
+          18,
+          17,
+          16,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J61",
+    "name": "Triaugmented Dodecahedron (J61)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          15,
+          18,
+          19,
+          16,
+          17,
+          20,
+          22,
+          21,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J62",
+    "name": "Metabidiminished Icosahedron (J62)",
+    "components": [
+      {
+        "id": "core_5_0",
+        "kind": "core",
+        "faces": [
+          0,
+          1,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "core_5_1",
+        "kind": "core",
+        "faces": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J63",
+    "name": "Tridiminished Icosahedron (J63)",
+    "components": [
+      {
+        "id": "core_5_0",
+        "kind": "core",
+        "faces": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "core_5_1",
+        "kind": "core",
+        "faces": [
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J64",
+    "name": "Augmented Tridiminished Icosahedron (J64)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "pyramid_5_1",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          3,
+          1,
+          2,
+          8,
+          9,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J65",
+    "name": "Augmented Truncated Tetrahedron (J65)",
+    "components": [
+      {
+        "id": "cupola_3_0",
+        "kind": "cupola",
+        "faces": [
+          7,
+          10,
+          8,
+          9,
+          2,
+          6,
+          0
+        ]
+      },
+      {
+        "id": "core_6_1",
+        "kind": "core",
+        "faces": [
+          1,
+          12,
+          11,
+          3,
+          4,
+          13,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J66",
+    "name": "Augmented Truncated Cube (J66)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "core_8_1",
+        "kind": "core",
+        "faces": [
+          4,
+          20,
+          17,
+          5,
+          6,
+          7,
+          19,
+          21,
+          10,
+          11,
+          18,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J67",
+    "name": "Biaugmented Truncated Cube (J67)",
+    "components": [
+      {
+        "id": "cupola_4_0",
+        "kind": "cupola",
+        "faces": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "cupola_4_1",
+        "kind": "cupola",
+        "faces": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          4,
+          7,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "core_8_2",
+        "kind": "core",
+        "faces": [
+          8,
+          29,
+          26,
+          9,
+          10,
+          11,
+          28,
+          14,
+          15,
+          27,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J68",
+    "name": "Augmented Truncated Dodecahedron (J68)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          30,
+          25,
+          26,
+          27,
+          28,
+          29,
+          20,
+          24,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          0,
+          32,
+          31,
+          36,
+          1,
+          2,
+          3,
+          11,
+          33,
+          38,
+          4,
+          6,
+          8,
+          34,
+          35,
+          9,
+          13,
+          39,
+          5,
+          19,
+          41,
+          10,
+          12,
+          37,
+          7,
+          17,
+          40,
+          15,
+          14,
+          16,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J69",
+    "name": "Parabiaugmented Truncated Dodecahedron (J69)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          40,
+          30,
+          31,
+          32,
+          33,
+          34,
+          20,
+          24,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          41,
+          35,
+          36,
+          37,
+          38,
+          39,
+          25,
+          29,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          0,
+          43,
+          42,
+          47,
+          1,
+          2,
+          3,
+          11,
+          44,
+          49,
+          4,
+          6,
+          8,
+          45,
+          9,
+          13,
+          50,
+          5,
+          19,
+          51,
+          10,
+          12,
+          48,
+          7,
+          17,
+          46,
+          14,
+          15,
+          16,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J70",
+    "name": "Metabiaugmented Truncated Dodecahedron (J70)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          40,
+          30,
+          31,
+          32,
+          33,
+          34,
+          20,
+          24,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          41,
+          35,
+          36,
+          37,
+          38,
+          39,
+          25,
+          29,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          0,
+          43,
+          42,
+          47,
+          1,
+          2,
+          3,
+          11,
+          44,
+          49,
+          4,
+          6,
+          8,
+          45,
+          46,
+          9,
+          13,
+          50,
+          5,
+          19,
+          51,
+          10,
+          12,
+          48,
+          7,
+          17,
+          15,
+          14,
+          16,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J71",
+    "name": "Triaugmented Truncated Dodecahedron (J71)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          50,
+          35,
+          36,
+          37,
+          38,
+          39,
+          20,
+          24,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          51,
+          40,
+          41,
+          42,
+          43,
+          44,
+          25,
+          29,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "id": "cupola_5_2",
+        "kind": "cupola",
+        "faces": [
+          52,
+          45,
+          46,
+          47,
+          48,
+          49,
+          30,
+          34,
+          31,
+          32,
+          33
+        ]
+      },
+      {
+        "id": "core_10_3",
+        "kind": "core",
+        "faces": [
+          0,
+          54,
+          53,
+          55,
+          1,
+          2,
+          3,
+          15,
+          60,
+          4,
+          6,
+          8,
+          56,
+          57,
+          9,
+          17,
+          61,
+          12,
+          13,
+          14,
+          58,
+          59,
+          5,
+          7,
+          11,
+          19,
+          16,
+          18,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J72",
+    "name": "Gyrate Rhombicosidodecahedron (J72)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          51,
+          22,
+          23,
+          24,
+          25,
+          30,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          54,
+          27,
+          28,
+          32,
+          33,
+          35,
+          4,
+          5,
+          10,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "cupola_5_2",
+        "kind": "cupola",
+        "faces": [
+          57,
+          40,
+          41,
+          42,
+          43,
+          48,
+          13,
+          18,
+          14,
+          15,
+          19
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          0,
+          20,
+          21,
+          26,
+          16,
+          50,
+          60,
+          52,
+          44,
+          45,
+          46,
+          38,
+          29,
+          12,
+          58,
+          17,
+          59,
+          56,
+          53,
+          39,
+          47,
+          49,
+          34,
+          31,
+          36,
+          61,
+          55,
+          11,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J73",
+    "name": "Parabigyrate Rhombicosidodecahedron (J73)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          51,
+          22,
+          23,
+          24,
+          25,
+          30,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          56,
+          33,
+          34,
+          38,
+          39,
+          41,
+          8,
+          9,
+          14,
+          12,
+          13
+        ]
+      },
+      {
+        "id": "core_5_2",
+        "kind": "core",
+        "faces": [
+          0,
+          20,
+          21,
+          26,
+          16,
+          50,
+          60,
+          52,
+          4,
+          44,
+          45,
+          46,
+          32,
+          27,
+          29,
+          58,
+          17,
+          59,
+          54,
+          5,
+          53,
+          40,
+          47,
+          48,
+          49,
+          28,
+          35,
+          31,
+          36,
+          18,
+          57,
+          19,
+          61,
+          10,
+          55,
+          11,
+          42,
+          43,
+          37,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J74",
+    "name": "Metabigyrate Rhombicosidodecahedron (J74)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          51,
+          22,
+          23,
+          24,
+          25,
+          30,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          54,
+          27,
+          28,
+          32,
+          33,
+          35,
+          4,
+          5,
+          10,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "cupola_5_2",
+        "kind": "cupola",
+        "faces": [
+          57,
+          40,
+          41,
+          42,
+          43,
+          48,
+          13,
+          18,
+          14,
+          15,
+          19
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          0,
+          20,
+          21,
+          26,
+          16,
+          50,
+          60,
+          52,
+          44,
+          45,
+          46,
+          38,
+          29,
+          12,
+          58,
+          17,
+          59,
+          56,
+          53,
+          39,
+          47,
+          49,
+          34,
+          31,
+          36,
+          61,
+          55,
+          11,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J75",
+    "name": "Trigyrate Rhombicosidodecahedron (J75)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          51,
+          22,
+          23,
+          24,
+          25,
+          30,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          54,
+          27,
+          28,
+          32,
+          33,
+          35,
+          4,
+          5,
+          10,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "cupola_5_2",
+        "kind": "cupola",
+        "faces": [
+          57,
+          40,
+          41,
+          42,
+          43,
+          48,
+          13,
+          18,
+          14,
+          15,
+          19
+        ]
+      },
+      {
+        "id": "core_5_3",
+        "kind": "core",
+        "faces": [
+          0,
+          20,
+          21,
+          26,
+          16,
+          50,
+          60,
+          52,
+          44,
+          45,
+          46,
+          38,
+          29,
+          12,
+          58,
+          17,
+          59,
+          56,
+          53,
+          39,
+          47,
+          49,
+          34,
+          31,
+          36,
+          61,
+          55,
+          11,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J76",
+    "name": "Diminished Rhombicosidodecahedron (J76)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          41,
+          17,
+          18,
+          19,
+          20,
+          25,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          44,
+          22,
+          23,
+          27,
+          28,
+          30,
+          4,
+          5,
+          10,
+          8,
+          9
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          0,
+          15,
+          16,
+          21,
+          51,
+          40,
+          49,
+          42,
+          33,
+          34,
+          37,
+          38,
+          46,
+          47,
+          48,
+          24,
+          12,
+          14,
+          29,
+          35,
+          36,
+          39,
+          43,
+          45,
+          13,
+          50,
+          26,
+          31,
+          32,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J77",
+    "name": "Paragyrate Diminished Rhombicosidodecahedron (J77)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          43,
+          23,
+          24,
+          25,
+          26,
+          31,
+          5,
+          10,
+          6,
+          7,
+          11
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          0,
+          15,
+          16,
+          21,
+          51,
+          40,
+          49,
+          1,
+          42,
+          4,
+          33,
+          34,
+          37,
+          38,
+          46,
+          47,
+          48,
+          18,
+          27,
+          17,
+          22,
+          8,
+          12,
+          2,
+          14,
+          28,
+          29,
+          35,
+          36,
+          19,
+          39,
+          41,
+          44,
+          9,
+          45,
+          13,
+          50,
+          3,
+          20,
+          30,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J78",
+    "name": "Metagyrate Diminished Rhombicosidodecahedron (J78)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          41,
+          17,
+          18,
+          19,
+          20,
+          25,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          45,
+          29,
+          30,
+          31,
+          32,
+          35,
+          9,
+          12,
+          10,
+          11,
+          13
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          0,
+          15,
+          16,
+          21,
+          51,
+          40,
+          49,
+          42,
+          4,
+          33,
+          34,
+          37,
+          38,
+          46,
+          47,
+          48,
+          27,
+          22,
+          24,
+          8,
+          14,
+          28,
+          36,
+          39,
+          44,
+          5,
+          43,
+          50,
+          23,
+          26
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J79",
+    "name": "Bigyrate Diminished Rhombicosidodecahedron (J79)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          42,
+          16,
+          17,
+          21,
+          22,
+          24,
+          0,
+          1,
+          6,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "cupola_5_1",
+        "kind": "cupola",
+        "faces": [
+          45,
+          29,
+          30,
+          31,
+          32,
+          35,
+          9,
+          12,
+          10,
+          11,
+          13
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          2,
+          37,
+          19,
+          18,
+          51,
+          48,
+          40,
+          3,
+          41,
+          15,
+          33,
+          34,
+          38,
+          46,
+          47,
+          49,
+          39,
+          20,
+          25,
+          8,
+          14,
+          28,
+          36,
+          27,
+          50,
+          7,
+          43,
+          44,
+          26,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J80",
+    "name": "Parabidiminished Rhombicosidodecahedron (J80)",
+    "components": [
+      {
+        "id": "core_10_0",
+        "kind": "core",
+        "faces": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          23,
+          24,
+          27,
+          28,
+          30,
+          35,
+          36,
+          37,
+          38,
+          41
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          26,
+          29,
+          31,
+          32,
+          33,
+          34,
+          39,
+          40
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J81",
+    "name": "Metabidiminished Rhombicosidodecahedron (J81)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          31,
+          12,
+          13,
+          14,
+          15,
+          20,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          0,
+          10,
+          11,
+          16,
+          24,
+          27,
+          28,
+          29,
+          30,
+          37,
+          38,
+          41
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          4,
+          5,
+          8,
+          9,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J82",
+    "name": "Gyrate Bidiminished Rhombicosidodecahedron (J82)",
+    "components": [
+      {
+        "id": "cupola_5_0",
+        "kind": "cupola",
+        "faces": [
+          31,
+          12,
+          13,
+          14,
+          15,
+          20,
+          1,
+          6,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          0,
+          10,
+          11,
+          16,
+          24,
+          27,
+          28,
+          29,
+          30,
+          37,
+          38,
+          41
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          4,
+          5,
+          8,
+          9,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J83",
+    "name": "Tridiminished Rhombicosidodecahedron (J83)",
+    "components": [
+      {
+        "id": "core_10_0",
+        "kind": "core",
+        "faces": [
+          0,
+          3,
+          4,
+          5,
+          14,
+          17,
+          18,
+          27,
+          31
+        ]
+      },
+      {
+        "id": "core_10_1",
+        "kind": "core",
+        "faces": [
+          2,
+          6,
+          7,
+          8,
+          10,
+          19,
+          20,
+          21,
+          26,
+          29
+        ]
+      },
+      {
+        "id": "core_10_2",
+        "kind": "core",
+        "faces": [
+          1,
+          9,
+          11,
+          12,
+          13,
+          15,
+          16,
+          22,
+          23,
+          24,
+          25,
+          28,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J84",
+    "name": "Snub Disphenoid (J84)",
+    "components": [
+      {
+        "id": "core_3_0",
+        "kind": "core",
+        "faces": [
+          0,
+          3,
+          1,
+          11,
+          4,
+          9,
+          2,
+          8,
+          10,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J85",
+    "name": "Snub Square Antiprism (J85)",
+    "components": [
+      {
+        "id": "antiprism_4_0",
+        "kind": "antiprism",
+        "faces": [
+          0,
+          1,
+          21,
+          5,
+          24,
+          2,
+          14,
+          22,
+          4,
+          23,
+          7,
+          10,
+          9,
+          13,
+          25,
+          3,
+          18,
+          6,
+          8,
+          11,
+          12,
+          16,
+          19,
+          15,
+          20,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J86",
+    "name": "Sphenocorona (J86)",
+    "components": [
+      {
+        "id": "core_4_0",
+        "kind": "core",
+        "faces": [
+          0,
+          10,
+          2,
+          11,
+          7,
+          9,
+          6,
+          3,
+          1,
+          8,
+          13,
+          12,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J87",
+    "name": "Augmented sphenocorona (J87)",
+    "components": [
+      {
+        "id": "pyramid_3_0",
+        "kind": "pyramid",
+        "faces": [
+          0,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "id": "pyramid_3_1",
+        "kind": "pyramid",
+        "faces": [
+          1,
+          3,
+          7,
+          8,
+          11
+        ]
+      },
+      {
+        "id": "pyramid_3_2",
+        "kind": "pyramid",
+        "faces": [
+          2,
+          5,
+          6,
+          9,
+          12
+        ]
+      },
+      {
+        "id": "core_3_3",
+        "kind": "core",
+        "faces": [
+          4
+        ]
+      },
+      {
+        "id": "pyramid_4_4",
+        "kind": "pyramid",
+        "faces": [
+          10,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J88",
+    "name": "Sphenomegacorona (J88)",
+    "components": [
+      {
+        "id": "core_4_0",
+        "kind": "core",
+        "faces": [
+          0,
+          5,
+          16,
+          6,
+          1,
+          14,
+          2,
+          4,
+          17,
+          3,
+          12,
+          10,
+          15,
+          11,
+          9,
+          7,
+          8,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J89",
+    "name": "Hebesphenomegacorona (J89)",
+    "components": [
+      {
+        "id": "core_4_0",
+        "kind": "core",
+        "faces": [
+          0,
+          5,
+          18,
+          6,
+          1,
+          16,
+          2,
+          4,
+          19,
+          3,
+          14,
+          12,
+          17,
+          8,
+          7,
+          20,
+          10,
+          15,
+          13,
+          9,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J90",
+    "name": "Disphenocingulum (J90)",
+    "components": [
+      {
+        "id": "core_4_0",
+        "kind": "core",
+        "faces": [
+          0,
+          20,
+          8,
+          2,
+          1,
+          17,
+          21,
+          10,
+          9,
+          5,
+          3,
+          16,
+          18,
+          4,
+          11,
+          22,
+          6,
+          14,
+          15,
+          19,
+          13,
+          7,
+          23,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J91",
+    "name": "Bilunabirotunda (J91)",
+    "components": [
+      {
+        "id": "rotunda_5_0",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          8,
+          1,
+          2,
+          3,
+          12
+        ]
+      },
+      {
+        "id": "rotunda_5_1",
+        "kind": "rotunda",
+        "faces": [
+          10,
+          11,
+          4,
+          7,
+          5,
+          13,
+          9,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "solidId": "J92",
+    "name": "Triangular Hebesphenorotunda (J92)",
+    "components": [
+      {
+        "id": "core_6_0",
+        "kind": "core",
+        "faces": [
+          19
+        ]
+      },
+      {
+        "id": "rotunda_6_1",
+        "kind": "rotunda",
+        "faces": [
+          0,
+          16,
+          1,
+          15,
+          2,
+          3,
+          8,
+          12,
+          11,
+          13,
+          17,
+          18,
+          5,
+          10,
+          14,
+          4,
+          6,
+          7,
+          9
+        ]
+      }
+    ]
+  }
+]

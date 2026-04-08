@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+tmp/
+.playwright-mcp/
+.vscode/
+johnson-solids-fullpage.png
+lint-report.txt
+.DS_Store
+*.log
+.env*
+!.env.example

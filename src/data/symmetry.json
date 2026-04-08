@@ -1,0 +1,370 @@
+{
+  "J1": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J2": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J3": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J4": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J5": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J6": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J7": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J8": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J9": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J10": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J11": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J12": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J13": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J14": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J15": {
+    "group": "D4h",
+    "order": 16
+  },
+  "J16": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J17": {
+    "group": "D4d",
+    "order": 16
+  },
+  "J18": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J19": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J20": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J21": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J22": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J23": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J24": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J25": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J26": {
+    "group": "D2d",
+    "order": 8
+  },
+  "J27": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J28": {
+    "group": "D4h",
+    "order": 16
+  },
+  "J29": {
+    "group": "D4d",
+    "order": 16
+  },
+  "J30": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J31": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J32": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J33": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J34": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J35": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J36": {
+    "group": "D3d",
+    "order": 12
+  },
+  "J37": {
+    "group": "D4d",
+    "order": 16
+  },
+  "J38": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J39": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J40": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J41": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J42": {
+    "group": "D5h",
+    "order": 20
+  },
+  "J43": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J44": {
+    "group": "D3",
+    "order": 6
+  },
+  "J45": {
+    "group": "D4",
+    "order": 8
+  },
+  "J46": {
+    "group": "D5",
+    "order": 10
+  },
+  "J47": {
+    "group": "C5",
+    "order": 5
+  },
+  "J48": {
+    "group": "D5",
+    "order": 10
+  },
+  "J49": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J50": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J51": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J52": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J53": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J54": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J55": {
+    "group": "D2h",
+    "order": 8
+  },
+  "J56": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J57": {
+    "group": "D3h",
+    "order": 12
+  },
+  "J58": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J59": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J60": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J61": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J62": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J63": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J64": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J65": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J66": {
+    "group": "C4v",
+    "order": 8
+  },
+  "J67": {
+    "group": "D4h",
+    "order": 16
+  },
+  "J68": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J69": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J70": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J71": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J72": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J73": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J74": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J75": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J76": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J77": {
+    "group": "C5v",
+    "order": 10
+  },
+  "J78": {
+    "group": "Cs",
+    "order": 2
+  },
+  "J79": {
+    "group": "Cs",
+    "order": 2
+  },
+  "J80": {
+    "group": "D5d",
+    "order": 20
+  },
+  "J81": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J82": {
+    "group": "Cs",
+    "order": 2
+  },
+  "J83": {
+    "group": "C3v",
+    "order": 6
+  },
+  "J84": {
+    "group": "D2d",
+    "order": 8
+  },
+  "J85": {
+    "group": "D4d",
+    "order": 16
+  },
+  "J86": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J87": {
+    "group": "Cs",
+    "order": 2
+  },
+  "J88": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J89": {
+    "group": "C2v",
+    "order": 4
+  },
+  "J90": {
+    "group": "D2d",
+    "order": 8
+  },
+  "J91": {
+    "group": "D2h",
+    "order": 8
+  },
+  "J92": {
+    "group": "C3v",
+    "order": 6
+  }
+}
