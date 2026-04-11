@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { solids } from '../src/lib/polyhedra';
 import { buildPrimitivePalette, getComponentColor, getThemeBaseColor } from '../src/utils/colorUtils';
+import { buildSvgPosterLayout, defaultPosterLayoutPresetId, svgPosterCardLayout } from '../src/utils/posterLayout';
 import { generateSVG } from '../src/utils/svgExport';
 
 const toHex = converter('rgb');
@@ -15,19 +16,15 @@ function getIdentityRotations() {
 }
 
 function getNetGroup(svg: string, solidIndex: number) {
-  const cols = 12;
-  const cardWidth = 480;
-  const cardHeight = 1192;
-  const spacingX = cardWidth + 80;
-  const spacingY = cardHeight + 120;
+  const { cols, spacingX, spacingY } = buildSvgPosterLayout(solids.length, defaultPosterLayoutPresetId);
   const col = solidIndex % cols;
   const row = Math.floor(solidIndex / cols);
   const itemsInThisRow = Math.min(cols, solids.length - row * cols);
   const startX = ((cols - itemsInThisRow) * spacingX) / 2;
   const boxX = startX + col * spacingX;
   const boxY = row * spacingY;
-  const netCx = boxX + 240;
-  const netCy = boxY + 952;
+  const netCx = boxX + svgPosterCardLayout.netCenterX;
+  const netCy = boxY + svgPosterCardLayout.netCenterY;
 
   const match = svg.match(new RegExp(`<g transform="translate\\(${netCx}, ${netCy}\\)">(.*?)</g>`, 's'));
   expect(match).not.toBeNull();
@@ -234,7 +231,7 @@ describe('generateSVG', () => {
     expect(svg.startsWith('<svg')).toBe(true);
     expect(svg).toContain('width="100mm"');
     expect(svg).toContain('height="200mm"');
-    expect(svg).toContain('PRIMITIVE FAMILIES');
+    expect(svg).not.toContain('PRIMITIVE FAMILIES');
     expect(svg).toContain(solids[0].id);
     expect(svg).toContain(solids[0].name);
   });
@@ -320,8 +317,11 @@ describe('generateSVG', () => {
       new THREE.Quaternion(),
     );
 
-    expect(svg).toContain('<path d="M0,232 h480 v480 h-480 z M24,256 h432 v432 h-432 z" fill="#ffffff" fill-opacity="0.9" fill-rule="evenodd"/>');
-    expect(svg).toContain('<rect x="24" y="736" width="432" height="432" rx="16" fill="#fafafa" fill-opacity="0.55" stroke="#e5e5e5" stroke-opacity="0.5" stroke-width="2"/>');
+    expect(svg).toContain('<path d="M0,232 h480 v456 h-480 z M40,232 H440 A16,16 0 0 1 456,248 V648 A16,16 0 0 1 440,664 H40 A16,16 0 0 1 24,648 V248 A16,16 0 0 1 40,232 Z" fill="#ffffff" fill-opacity="0.9" fill-rule="evenodd"/>');
+    expect(svg).toContain(`<rect x="${svgPosterCardLayout.foldoutInsetX}" y="${svgPosterCardLayout.foldoutInsetY}" width="${svgPosterCardLayout.foldoutInsetSize}" height="${svgPosterCardLayout.foldoutInsetSize}" rx="16" fill="#fafafa" fill-opacity="0.55" stroke="#e5e5e5" stroke-opacity="0.5" stroke-width="2"/>`);
+    expect(svg).toContain(`<rect x="0" y="0" width="${svgPosterCardLayout.cardWidth}" height="${svgPosterCardLayout.cardHeight}" rx="32" fill="none" stroke="#e5e5e5" stroke-width="2"/>`);
+    expect(svg).not.toContain('<path d="M0,32 a32,32 0 0 1 32,-32 h416 a32,32 0 0 1 32,32 v200 h-480 v-200" fill="#ffffff" fill-opacity="0.9" stroke="#e5e5e5" stroke-width="2"/>');
+    expect(svg).not.toContain('<path d="M0,712 h480 v448 a32,32 0 0 1 -32,32 h-416 a32,32 0 0 1 -32,-32 v-448" fill="#ffffff" fill-opacity="0.9" stroke="#e5e5e5" stroke-width="2"/>');
   });
 
   it('keeps same-kind core partitions visually distinct when variants are enabled', { timeout: 30000 }, () => {
@@ -366,7 +366,7 @@ describe('generateSVG', () => {
     expect(j62FlatNetGroup).not.toContain(`fill="${core1Hex}"`);
   });
 
-  it('uses one family color and omits the legend when primitive colors are off', { timeout: 30000 }, () => {
+  it('uses one family color when primitive colors are off', { timeout: 30000 }, () => {
     const baseColor = '#3366ff';
     const palette = buildPrimitivePalette(baseColor, 'balanced');
     const themeHex = formatHex(toHex(getThemeBaseColor(baseColor))) || '#000000';
@@ -387,7 +387,6 @@ describe('generateSVG', () => {
 
     const j1NetGroup = getNetGroup(svg, solids.findIndex((solid) => solid.id === 'J1'));
 
-    expect(svg).not.toContain('PRIMITIVE FAMILIES');
     expect(j1NetGroup).toContain(`fill="${themeHex}"`);
     expect(j1NetGroup).not.toContain(`fill="${pyramidHex}"`);
   });
@@ -406,6 +405,7 @@ describe('generateSVG', () => {
       new THREE.Quaternion(),
     );
 
+    expect(svg).toContain('>ID<');
     expect(svg).toContain('>Sym<');
     expect(svg).toContain('>Ord<');
     expect(svg).toContain('>C4v<');

@@ -21,16 +21,22 @@
 
 ## Repository facts
 - package.json scripts are the source of truth for local validation.
+- .nvmrc pins the expected Node.js version for local development.
 - npm run lint runs both TypeScript type-checking and ESLint.
 - npm test runs the Vitest suite.
 - npm run build runs the Vite production build.
 - npm run dev starts the app on port 3000 and binds to 0.0.0.0.
 - npm run clean uses rm -rf dist, which is shell-specific and works best in WSL or Git Bash on Windows.
+- On Windows, use WSL as the default environment for npm install and all npm run commands in this repository.
+- When nvm is available, run nvm use before npm install or npm run commands so the shell matches .nvmrc.
+- Do not mix Windows-installed node_modules with WSL execution, or the reverse, because native Vite and Rolldown dependencies can break when install and run happen on different platforms.
 - GitHub Actions workflows live under .github/workflows.
 - Put temporary or scratch files under tmp/ in the project root rather than using OS-level temp directories.
 
 ## Verified validation flow
+- If nvm is available, run nvm use first.
 - Always run npm install before trying to build or validate if dependencies may be missing.
+- On Windows, run npm install from WSL as well so dependency installation and execution stay on the same platform.
 - Preferred validation order for code changes:
   1. npm run lint
   2. npm test

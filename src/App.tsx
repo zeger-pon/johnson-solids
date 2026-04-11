@@ -5,10 +5,11 @@ import * as THREE from 'three';
 import { solids, SolidData } from './lib/polyhedra';
 import { generateNet } from './lib/netGenerator';
 import { ZoomOut, Info } from 'lucide-react';
-import { generateSVG } from './utils/svgExport';
+import { generateSVGForLayout } from './utils/svgExport';
 import { buildPrimitivePalette, getComponentColor, getFaceBaseColor, getNetLineColor, getThemeBaseColor, shadeFace, PaletteMode, BackgroundMode, familyRules } from './utils/colorUtils';
 import { formatHex, converter } from 'culori';
 import { computePosterOrientation } from './utils/orientation';
+import { buildScreenPosterLayout, defaultPosterLayoutPresetId, getExportPapersForLayout, getPosterLayoutPreset, posterLayoutPresets, SvgPaperPreset } from './utils/posterLayout';
 
 const themePresets = [
   { id: 'poster-amber', label: 'Poster Amber', baseColor: '#ff9900', paletteMode: 'balanced' as PaletteMode, backgroundMode: 'light' as BackgroundMode, usePrimitiveColors: true },
@@ -413,13 +414,13 @@ function Solid({
           style={{ transform: 'translateY(122px)' }}
         >
           <div className={`backdrop-blur-md border border-b-0 p-6 rounded-t-[2rem] ${cardShellClass}`}>
-            <div className="text-center mb-4">
-              <div className={`font-mono text-base font-bold mb-2 ${titleClass}`}>{data.id}</div>
+            <div className="text-center mb-3">
               <div className={`font-bold text-2xl leading-tight h-16 flex items-center justify-center ${titleClass}`}>{data.name}</div>
             </div>
             
-            <div className={`border-t pt-5 pb-2 ${isBlueprintTheme ? 'border-[#4f8fc5]/70' : backgroundMode === 'dark' ? 'border-neutral-800/80' : 'border-neutral-200'}`}>
-              <div className="grid grid-cols-5 gap-2 text-center text-base">
+            <div className={`border-t pt-4 pb-1 ${isBlueprintTheme ? 'border-[#4f8fc5]/70' : backgroundMode === 'dark' ? 'border-neutral-800/80' : 'border-neutral-200'}`}>
+              <div className="grid grid-cols-6 gap-1 text-center text-[15px] leading-tight">
+                <div><div className={`text-sm mb-1 ${labelClass}`}>ID</div><div className={`font-mono ${titleClass}`}>{data.id}</div></div>
                 <div><div className={`text-sm mb-1 ${labelClass}`}>V</div><div className={`font-mono ${titleClass}`}>{data.vertexCount}</div></div>
                 <div><div className={`text-sm mb-1 ${labelClass}`}>E</div><div className={`font-mono ${titleClass}`}>{data.edgeCount}</div></div>
                 <div><div className={`text-sm mb-1 ${labelClass}`}>F</div><div className={`font-mono ${titleClass}`}>{data.faceCount}</div></div>
@@ -429,10 +430,10 @@ function Solid({
             </div>
           </div>
           
-          <div className={`h-[480px] w-full border-x relative overflow-hidden ${middleShellClass}`}>
-            <div className="absolute inset-0 flex items-center justify-center p-6">
+          <div className={`h-[456px] w-full border-x relative overflow-hidden ${middleShellClass}`}>
+            <div className="absolute inset-0 flex items-start justify-center px-6 pt-0 pb-6">
               <div
-                className={`aspect-square w-full rounded-2xl border ${solidInsetPanelClass}`}
+                className={`aspect-square w-full rounded-2xl border border-t-0 ${solidInsetPanelClass}`}
                 style={{
                   boxShadow: isBlueprintTheme
                     ? '0 0 0 9999px rgba(18, 62, 103, 0.92)'
@@ -444,8 +445,8 @@ function Solid({
             </div>
           </div>
           
-          <div className={`backdrop-blur-md border border-t-0 p-6 rounded-b-[2rem] ${cardShellClass}`}>
-            <div className={`aspect-square w-full rounded-2xl p-5 border ${foldoutInsetPanelClass}`}>
+          <div className={`backdrop-blur-md border border-t-0 px-6 pt-0 pb-6 rounded-b-[2rem] ${cardShellClass}`}>
+            <div className={`aspect-square w-full rounded-2xl p-5 border border-t-0 ${foldoutInsetPanelClass}`}>
               <NetViewer 
                 solid={data} 
                 compact 
@@ -494,6 +495,7 @@ export default function App() {
   const [baseColor, setBaseColor] = useState('#ff9900');
   const [paletteMode, setPaletteMode] = useState<'soft' | 'balanced' | 'vivid'>('balanced');
   const [backgroundMode, setBackgroundMode] = useState<'light' | 'dark'>('light');
+  const [selectedLayoutPresetId, setSelectedLayoutPresetId] = useState(defaultPosterLayoutPresetId);
   const [usePrimitiveColors, setUsePrimitiveColors] = useState(true);
   const [instanceVariants, setInstanceVariants] = useState(true);
   const [showScene, setShowScene] = useState(false);
@@ -568,30 +570,43 @@ export default function App() {
   }, [baseColor, paletteMode, backgroundMode, usePrimitiveColors]);
 
   const isBlueprintTheme = activeThemePresetId === 'blueprint';
+  const selectedLayoutPreset = useMemo(() => getPosterLayoutPreset(selectedLayoutPresetId), [selectedLayoutPresetId]);
+  const layoutPresetOptions = useMemo(
+    () => [...posterLayoutPresets].sort((left, right) => left.label.localeCompare(right.label, undefined, { numeric: true, sensitivity: 'base' })),
+    []
+  );
+  const screenPosterLayout = useMemo(() => buildScreenPosterLayout(solids.length, selectedLayoutPresetId), [selectedLayoutPresetId]);
+  const exportPaperPresets = useMemo(() => getExportPapersForLayout(selectedLayoutPresetId), [selectedLayoutPresetId]);
+  const hasMatchingPaperPresets = selectedLayoutPreset.paperPresets.length > 0;
+  const homeCameraDistance = 110 + Math.max(0, screenPosterLayout.cols - 19) * 10 + Math.max(0, screenPosterLayout.rows - 8) * 30;
 
   const legendPalette = useMemo(() => buildPrimitivePalette(baseColor, paletteMode), [baseColor, paletteMode]);
+  const { cols, spacingX, spacingY, offsetY } = screenPosterLayout;
 
-  const cols = 12;
-  const spacingX = 7.5;
-  const spacingY = 16.45;
-  const offsetY = ((Math.ceil(solids.length / cols) - 1) * spacingY) / 2;
+  useEffect(() => {
+    cameraControlsRef.current?.setLookAt(
+      0, 0, homeCameraDistance,
+      0, 0, 0,
+      true
+    );
+  }, [homeCameraDistance]);
 
   const handleReset = () => {
     cameraControlsRef.current?.setLookAt(
-      0, 0, 110,
+      0, 0, homeCameraDistance,
       0, 0, 0,
       true
     );
   };
 
-  const handleExportSVG = (width?: string, height?: string, nameSuffix: string = 'original') => {
+  const handleExportSVG = (preset: SvgPaperPreset) => {
     const cameraQuat = cameraQuatRef.current.clone();
-    const svgString = generateSVG(width, height, baseColor, paletteMode, backgroundMode, usePrimitiveColors, instanceVariants, faceOpacity, rotationsRef.current, cameraQuat);
+    const svgString = generateSVGForLayout(selectedLayoutPreset.id, preset.pageWidth, preset.pageHeight, baseColor, paletteMode, backgroundMode, usePrimitiveColors, instanceVariants, faceOpacity, rotationsRef.current, cameraQuat);
     const blob = new Blob([svgString], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `johnson-solids-${nameSuffix}.svg`;
+    a.download = `johnson-solids-${selectedLayoutPreset.id}-${preset.fileSuffix}.svg`;
     a.click();
     URL.revokeObjectURL(url);
     setIsExportMenuOpen(false);
@@ -628,6 +643,26 @@ export default function App() {
     ? 'text-neutral-300'
     : 'text-neutral-700';
   const canvasBgColor = isBlueprintTheme ? '#0b2d4d' : backgroundMode === 'dark' ? '#050505' : '#f5f5f5';
+  const exportMenuPanelClass = isBlueprintTheme
+    ? 'bg-[#123e67] border-[#4f8fc5]'
+    : backgroundMode === 'dark'
+    ? 'bg-neutral-800 border-neutral-700'
+    : 'bg-white border-neutral-200';
+  const exportMenuIntroClass = isBlueprintTheme
+    ? 'text-sky-100/75'
+    : backgroundMode === 'dark'
+    ? 'text-neutral-400'
+    : 'text-neutral-600';
+  const exportSectionHeaderClass = isBlueprintTheme
+    ? 'text-sky-200/80 border-[#4f8fc5] bg-[#0d355d]'
+    : backgroundMode === 'dark'
+    ? 'text-neutral-400 border-neutral-700 bg-neutral-900/50'
+    : 'text-neutral-500 border-neutral-200 bg-neutral-50';
+  const exportButtonClass = isBlueprintTheme
+    ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60'
+    : backgroundMode === 'dark'
+    ? 'text-white hover:bg-neutral-700 border-neutral-700/50'
+    : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200';
 
   return (
     <div className={`w-full h-screen font-sans overflow-hidden relative ${pageShellClass}`}>
@@ -683,6 +718,18 @@ export default function App() {
                 <option key={preset.id} value={preset.id}>{preset.label}</option>
               ))}
               <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className={`text-xs font-bold uppercase tracking-wider ${overlayMutedClass}`}>Layout</label>
+            <select
+              value={selectedLayoutPresetId}
+              onChange={e => setSelectedLayoutPresetId(e.target.value)}
+              className={`text-xs font-bold uppercase tracking-wider border rounded px-2 py-1 outline-none focus:ring-2 focus:ring-orange-500 ${isBlueprintTheme ? 'bg-[#0d355d] text-sky-50 border-[#5ea6da]' : backgroundMode === 'dark' ? 'bg-neutral-800 text-neutral-300 border-neutral-700' : 'bg-white text-neutral-700 border-neutral-300'}`}
+            >
+              {layoutPresetOptions.map((preset) => (
+                <option key={preset.id} value={preset.id}>{preset.label}</option>
+              ))}
             </select>
           </div>
           <div className="flex items-center gap-3">
@@ -784,13 +831,25 @@ export default function App() {
             </button>
             
             {isExportMenuOpen && (
-              <div className={`absolute top-full right-0 mt-2 w-56 border rounded-xl shadow-2xl overflow-hidden pointer-events-auto z-[100000] ${isBlueprintTheme ? 'bg-[#123e67] border-[#4f8fc5]' : backgroundMode === 'dark' ? 'bg-neutral-800 border-neutral-700' : 'bg-white border-neutral-200'}`}>
-                <div className={`px-4 py-3 text-xs font-bold uppercase tracking-wider border-b ${isBlueprintTheme ? 'text-sky-200/80 border-[#4f8fc5] bg-[#0d355d]' : backgroundMode === 'dark' ? 'text-neutral-400 border-neutral-700 bg-neutral-900/50' : 'text-neutral-500 border-neutral-200 bg-neutral-50'}`}>Select Print Size</div>
-                <button onClick={() => handleExportSVG(undefined, undefined, 'original')} className={`w-full text-left px-4 py-3 text-sm transition-colors border-b ${isBlueprintTheme ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60' : backgroundMode === 'dark' ? 'text-white hover:bg-neutral-700 border-neutral-700/50' : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200'}`}>Original (Pixel Scale)</button>
-                <button onClick={() => handleExportSVG('841mm', '1189mm', 'A0')} className={`w-full text-left px-4 py-3 text-sm transition-colors border-b ${isBlueprintTheme ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60' : backgroundMode === 'dark' ? 'text-white hover:bg-neutral-700 border-neutral-700/50' : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200'}`}>ISO A0 (841 × 1189 mm)</button>
-                <button onClick={() => handleExportSVG('594mm', '841mm', 'A1')} className={`w-full text-left px-4 py-3 text-sm transition-colors border-b ${isBlueprintTheme ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60' : backgroundMode === 'dark' ? 'text-white hover:bg-neutral-700 border-neutral-700/50' : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200'}`}>ISO A1 (594 × 841 mm)</button>
-                <button onClick={() => handleExportSVG('36in', '48in', 'Arch-E')} className={`w-full text-left px-4 py-3 text-sm transition-colors border-b ${isBlueprintTheme ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60' : backgroundMode === 'dark' ? 'text-white hover:bg-neutral-700 border-neutral-700/50' : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200'}`}>Arch E (36 × 48 in)</button>
-                <button onClick={() => handleExportSVG('24in', '36in', 'Arch-D')} className={`w-full text-left px-4 py-3 text-sm transition-colors ${isBlueprintTheme ? 'text-sky-50 hover:bg-[#184b7c]' : backgroundMode === 'dark' ? 'text-white hover:bg-neutral-700' : 'text-neutral-900 hover:bg-neutral-50'}`}>Arch D (24 × 36 in)</button>
+              <div className={`absolute top-full right-0 mt-2 w-80 max-h-[72vh] overflow-y-auto border rounded-2xl shadow-2xl pointer-events-auto z-[100000] ${exportMenuPanelClass}`}>
+                <div className={`px-4 py-3 border-b ${exportSectionHeaderClass}`}>
+                  <div className="text-xs font-bold uppercase tracking-wider">{hasMatchingPaperPresets ? 'Matching Paper Sizes' : 'Available Exports'}</div>
+                  <p className={`mt-1 text-xs normal-case tracking-normal ${exportMenuIntroClass}`}>
+                    {hasMatchingPaperPresets
+                      ? `Current layout: ${selectedLayoutPreset.label}. Export the same poster arrangement to a compatible print size.`
+                      : `Current layout: ${selectedLayoutPreset.label}. This is a generic ratio layout, so Original SVG is the only export option in this menu.`}
+                  </p>
+                </div>
+                {exportPaperPresets.map((preset, presetIndex) => (
+                  <button
+                    key={preset.id}
+                    onClick={() => handleExportSVG(preset)}
+                    className={`w-full text-left px-4 py-3 text-sm transition-colors ${presetIndex < exportPaperPresets.length - 1 ? 'border-b' : ''} ${exportButtonClass}`}
+                  >
+                    <div className="font-semibold">{preset.label}</div>
+                    <div className={`mt-0.5 text-xs ${exportMenuIntroClass}`}>{preset.detail}</div>
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -840,7 +899,7 @@ export default function App() {
       >
         {showScene && (
           <Canvas
-            camera={{ position: [0, 0, 110], fov: 45 }}
+            camera={{ position: [0, 0, homeCameraDistance], fov: 45 }}
             eventSource={canvasContainerRef}
             eventPrefix="client"
             onPointerMissed={() => setHoveredSolidId(null)}

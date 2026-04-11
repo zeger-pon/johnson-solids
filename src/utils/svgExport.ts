@@ -1,7 +1,8 @@
 import { solids } from '../lib/polyhedra';
 import { generateNet } from '../lib/netGenerator';
 import { computePosterOrientation } from './orientation';
-import { buildPrimitivePalette, getComponentColor, getFaceBaseColor, getNetLineColor, getThemeBaseColor, shadeFace, familyRules, PaletteMode, BackgroundMode } from './colorUtils';
+import { buildPrimitivePalette, getComponentColor, getFaceBaseColor, getNetLineColor, getThemeBaseColor, shadeFace, PaletteMode, BackgroundMode } from './colorUtils';
+import { buildSvgPosterLayout, defaultPosterLayoutPresetId, svgPosterCardLayout } from './posterLayout';
 import { formatHex, converter } from 'culori';
 import * as THREE from 'three';
 
@@ -25,10 +26,56 @@ function buildFaceComponentMap(components?: { kind: string; faces: number[] }[])
   return faceToKind;
 }
 
+function buildRoundedRectPath(x: number, y: number, width: number, height: number, radius: number) {
+  const right = x + width;
+  const bottom = y + height;
+
+  return [
+    `M${x + radius},${y}`,
+    `H${right - radius}`,
+    `A${radius},${radius} 0 0 1 ${right},${y + radius}`,
+    `V${bottom - radius}`,
+    `A${radius},${radius} 0 0 1 ${right - radius},${bottom}`,
+    `H${x + radius}`,
+    `A${radius},${radius} 0 0 1 ${x},${bottom - radius}`,
+    `V${y + radius}`,
+    `A${radius},${radius} 0 0 1 ${x + radius},${y}`,
+    'Z',
+  ].join(' ');
+}
+
 export function generateSVG(
-  physicalWidth?: string, 
-  physicalHeight?: string, 
+  pageWidth?: string, 
+  pageHeight?: string, 
   baseColorHex: string = '#ff9900', 
+  paletteMode: PaletteMode = 'balanced',
+  backgroundMode: BackgroundMode = 'light',
+  usePrimitiveColors: boolean = true,
+  instanceVariants: boolean = true,
+  faceOpacity: number = 1.0,
+  rotations?: Record<string, THREE.Quaternion>,
+  cameraQuat?: THREE.Quaternion
+) {
+  return generateSVGForLayout(
+    defaultPosterLayoutPresetId,
+    pageWidth,
+    pageHeight,
+    baseColorHex,
+    paletteMode,
+    backgroundMode,
+    usePrimitiveColors,
+    instanceVariants,
+    faceOpacity,
+    rotations,
+    cameraQuat,
+  );
+}
+
+export function generateSVGForLayout(
+  layoutPresetId: string = defaultPosterLayoutPresetId,
+  pageWidth?: string,
+  pageHeight?: string,
+  baseColorHex: string = '#ff9900',
   paletteMode: PaletteMode = 'balanced',
   backgroundMode: BackgroundMode = 'light',
   usePrimitiveColors: boolean = true,
@@ -44,24 +91,16 @@ export function generateSVG(
   const edgeReferenceColor = usePrimitiveColors ? coreColorOklch : themeBaseColor;
   const solidEdgeColor = getNetLineColor(edgeReferenceColor, backgroundMode === 'dark');
   const netEdgeColor = getNetLineColor(edgeReferenceColor, backgroundMode === 'dark');
-
-  const cols = 12;
-  const cardWidth = 480;
-  const cardHeight = 1192;
-  const spacingX = cardWidth + 80;
-  const spacingY = cardHeight + 120;
+  const posterLayout = buildSvgPosterLayout(solids.length, layoutPresetId);
+  const { cols, cardWidth, cardHeight, spacingX, spacingY, width, height } = posterLayout;
   
-  const rows = Math.ceil(solids.length / cols);
-  const width = cols * spacingX;
-  const height = rows * spacingY;
-  
-  const outWidth = physicalWidth || `${width + 200}`;
-  const outHeight = physicalHeight || `${height + 300}`;
+  // The poster composition stays fixed; pageWidth/pageHeight only define the exported paper size.
+  const outWidth = pageWidth || `${width + 200}`;
+  const outHeight = pageHeight || `${height + 200}`;
   
   const bgColor = isBlueprintTheme ? '#0b2d4d' : backgroundMode === 'dark' ? '#050505' : '#f5f5f5';
   const textColor = isBlueprintTheme ? '#eef7ff' : backgroundMode === 'dark' ? '#ffffff' : '#171717';
   const mutedTextColor = isBlueprintTheme ? '#9fc7ea' : backgroundMode === 'dark' ? '#a3a3a3' : '#525252';
-  const borderColor = isBlueprintTheme ? '#4f8fc5' : backgroundMode === 'dark' ? '#262626' : '#e5e5e5';
   const cardBg = isBlueprintTheme ? '#123e67' : backgroundMode === 'dark' ? '#171717' : '#ffffff';
   const cardBgOpacity = 0.9;
   const insetBorderColor = isBlueprintTheme ? '#5ea6da' : backgroundMode === 'dark' ? '#262626' : '#e5e5e5';
@@ -71,7 +110,7 @@ export function generateSVG(
   const solidOverlayBg = isBlueprintTheme ? '#123e67' : backgroundMode === 'dark' ? '#171717' : '#ffffff';
   const solidOverlayOpacity = 0.9;
   
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 ${width + 200} ${height + 300}" width="${outWidth}" height="${outHeight}" preserveAspectRatio="xMidYMid meet" style="background-color: ${bgColor};">`;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 ${width + 200} ${height + 200}" width="${outWidth}" height="${outHeight}" preserveAspectRatio="xMidYMid meet" style="background-color: ${bgColor};">`;
   
   svg += `
     <defs>
@@ -80,7 +119,7 @@ export function generateSVG(
         text { font-family: 'Inter', sans-serif; }
       </style>
     </defs>
-    <rect x="-100" y="-100" width="${width + 200}" height="${height + 300}" fill="${bgColor}" />
+    <rect x="-100" y="-100" width="${width + 200}" height="${height + 200}" fill="${bgColor}" />
   `;
 
   solids.forEach((solid, index) => {
@@ -94,13 +133,18 @@ export function generateSVG(
     
     // 1. Draw Infobox
     const cardBorder = backgroundMode === 'dark' ? '#262626' : '#e5e5e5';
+    const headerStats = [
+      { x: cardWidth * 0.10, label: 'ID', value: solid.id, valueSize: 16 },
+      { x: cardWidth * 0.24, label: 'V', value: `${solid.vertexCount}`, valueSize: 18 },
+      { x: cardWidth * 0.38, label: 'E', value: `${solid.edgeCount}`, valueSize: 18 },
+      { x: cardWidth * 0.52, label: 'F', value: `${solid.faceCount}`, valueSize: 18 },
+      { x: cardWidth * 0.69, label: 'Sym', value: solid.symmetryGroup, valueSize: 16 },
+      { x: cardWidth * 0.85, label: 'Ord', value: `${solid.symmetryOrder}`, valueSize: 18 },
+    ];
     
     svg += `
       <g transform="translate(${boxX}, ${boxY})">
-        <!-- Top part -->
-        <path d="M0,32 a32,32 0 0 1 32,-32 h416 a32,32 0 0 1 32,32 v200 h-480 v-200" fill="${cardBg}" fill-opacity="${cardBgOpacity}" stroke="${cardBorder}" stroke-width="2"/>
-        
-        <text x="${cardWidth/2}" y="50" fill="${textColor}" font-size="16" font-family="monospace" font-weight="bold" text-anchor="middle">${solid.id}</text>
+        <rect x="0" y="0" width="${cardWidth}" height="${cardHeight}" rx="32" fill="${cardBg}" fill-opacity="${cardBgOpacity}"/>
         `;
         
         const maxCharsPerLine = 24;
@@ -118,46 +162,31 @@ export function generateSVG(
         if (currentLine) lines.push(currentLine.trim());
 
         if (lines.length === 1) {
-          svg += `<text x="${cardWidth/2}" y="110" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>`;
+          svg += `<text x="${cardWidth/2}" y="92" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>`;
         } else if (lines.length === 2) {
           svg += `
-            <text x="${cardWidth/2}" y="96" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>
-            <text x="${cardWidth/2}" y="126" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[1]}</text>
+            <text x="${cardWidth/2}" y="78" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>
+            <text x="${cardWidth/2}" y="108" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[1]}</text>
           `;
         } else {
           svg += `
-            <text x="${cardWidth/2}" y="82" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>
-            <text x="${cardWidth/2}" y="112" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[1]}</text>
-            <text x="${cardWidth/2}" y="142" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[2]}</text>
+            <text x="${cardWidth/2}" y="64" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[0]}</text>
+            <text x="${cardWidth/2}" y="94" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[1]}</text>
+            <text x="${cardWidth/2}" y="124" fill="${textColor}" font-size="24" font-weight="bold" text-anchor="middle">${lines[2]}</text>
           `;
         }
         
         svg += `
-        <line x1="40" y1="148" x2="${cardWidth - 40}" y2="148" stroke="${cardBorder}" stroke-width="2"/>
+        <line x1="40" y1="136" x2="${cardWidth - 40}" y2="136" stroke="${cardBorder}" stroke-width="2"/>
+        ${headerStats.map((entry) => `
+        <text x="${entry.x}" y="166" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">${entry.label}</text>
+        <text x="${entry.x}" y="188" fill="${textColor}" font-size="${entry.valueSize}" font-family="monospace" font-weight="600" text-anchor="middle">${entry.value}</text>`).join('')}
         
-        <text x="${cardWidth*0.14}" y="184" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">V</text>
-        <text x="${cardWidth*0.14}" y="206" fill="${textColor}" font-size="18" font-family="monospace" font-weight="600" text-anchor="middle">${solid.vertexCount}</text>
-        
-        <text x="${cardWidth*0.31}" y="184" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">E</text>
-        <text x="${cardWidth*0.31}" y="206" fill="${textColor}" font-size="18" font-family="monospace" font-weight="600" text-anchor="middle">${solid.edgeCount}</text>
-        
-        <text x="${cardWidth*0.48}" y="184" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">F</text>
-        <text x="${cardWidth*0.48}" y="206" fill="${textColor}" font-size="18" font-family="monospace" font-weight="600" text-anchor="middle">${solid.faceCount}</text>
+        <path d="M0,${svgPosterCardLayout.solidInsetY} h${cardWidth} v456 h-${cardWidth} z ${buildRoundedRectPath(svgPosterCardLayout.solidInsetX, svgPosterCardLayout.solidInsetY, svgPosterCardLayout.solidInsetSize, svgPosterCardLayout.solidInsetSize, 16)}" fill="${solidOverlayBg}" fill-opacity="${solidOverlayOpacity}" fill-rule="evenodd"/>
+        <rect x="${svgPosterCardLayout.solidInsetX}" y="${svgPosterCardLayout.solidInsetY}" width="${svgPosterCardLayout.solidInsetSize}" height="${svgPosterCardLayout.solidInsetSize}" rx="16" fill="none" stroke="${insetBorderColor}" stroke-opacity="${insetBorderOpacity}" stroke-width="2"/>
 
-        <text x="${cardWidth*0.67}" y="184" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">Sym</text>
-        <text x="${cardWidth*0.67}" y="206" fill="${textColor}" font-size="16" font-family="monospace" font-weight="600" text-anchor="middle">${solid.symmetryGroup}</text>
-
-        <text x="${cardWidth*0.85}" y="184" fill="${mutedTextColor}" font-size="13" font-weight="600" text-anchor="middle">Ord</text>
-        <text x="${cardWidth*0.85}" y="206" fill="${textColor}" font-size="18" font-family="monospace" font-weight="600" text-anchor="middle">${solid.symmetryOrder}</text>
-        
-        <line x1="0" y1="232" x2="0" y2="712" stroke="${cardBorder}" stroke-width="2"/>
-        <line x1="480" y1="232" x2="480" y2="712" stroke="${cardBorder}" stroke-width="2"/>
-        <path d="M0,232 h480 v480 h-480 z M24,256 h432 v432 h-432 z" fill="${solidOverlayBg}" fill-opacity="${solidOverlayOpacity}" fill-rule="evenodd"/>
-        <rect x="24" y="256" width="432" height="432" rx="16" fill="none" stroke="${insetBorderColor}" stroke-opacity="${insetBorderOpacity}" stroke-width="2"/>
-
-        <!-- Bottom part -->
-        <path d="M0,712 h480 v448 a32,32 0 0 1 -32,32 h-416 a32,32 0 0 1 -32,-32 v-448" fill="${cardBg}" fill-opacity="${cardBgOpacity}" stroke="${cardBorder}" stroke-width="2"/>
-        <rect x="24" y="736" width="432" height="432" rx="16" fill="${foldoutInsetBg}" fill-opacity="${foldoutInsetOpacity}" stroke="${insetBorderColor}" stroke-opacity="${insetBorderOpacity}" stroke-width="2"/>
+        <rect x="${svgPosterCardLayout.foldoutInsetX}" y="${svgPosterCardLayout.foldoutInsetY}" width="${svgPosterCardLayout.foldoutInsetSize}" height="${svgPosterCardLayout.foldoutInsetSize}" rx="16" fill="${foldoutInsetBg}" fill-opacity="${foldoutInsetOpacity}" stroke="${insetBorderColor}" stroke-opacity="${insetBorderOpacity}" stroke-width="2"/>
+        <rect x="0" y="0" width="${cardWidth}" height="${cardHeight}" rx="32" fill="none" stroke="${cardBorder}" stroke-width="2"/>
       </g>
     `;
     
@@ -180,8 +209,8 @@ export function generateSVG(
       const offsetX = -(minX + maxX) / 2;
       const offsetY = -(minY + maxY) / 2;
 
-      const netCx = boxX + 240;
-      const netCy = boxY + 952;
+      const netCx = boxX + svgPosterCardLayout.netCenterX;
+      const netCy = boxY + svgPosterCardLayout.netCenterY;
       
       let netSvg = `<g transform="translate(${netCx}, ${netCy})">`;
       netPolygons.forEach((poly, faceIdx) => {
@@ -319,36 +348,6 @@ export function generateSVG(
     solidSvg += `</g>`;
     svg += solidSvg;
   });
-  
-  // Draw Legend
-  if (usePrimitiveColors) {
-    const legendY = height + 50;
-    const legendX = width / 2;
-    
-    let legendSvg = `<g transform="translate(${legendX}, ${legendY})">`;
-    legendSvg += `<text x="0" y="0" fill="${mutedTextColor}" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="2">PRIMITIVE FAMILIES</text>`;
-    
-    const kinds = Object.keys(familyRules);
-    const swatchWidth = 180;
-    const totalLegendWidth = kinds.length * swatchWidth;
-    const startLegendX = -totalLegendWidth / 2 + swatchWidth / 2;
-    
-    kinds.forEach((kind, i) => {
-      const colorOklch = getComponentColor(palette, kind, 0);
-      const hex = formatHex(converter('rgb')(colorOklch)) || '#000';
-      const x = startLegendX + i * swatchWidth;
-      
-      legendSvg += `
-        <g transform="translate(${x}, 40)">
-          <circle cx="-40" cy="-6" r="12" fill="${hex}" stroke="${borderColor}" stroke-width="2"/>
-          <text x="-15" y="0" fill="${textColor}" font-size="20" font-weight="600" text-anchor="start" text-transform="capitalize">${kind}</text>
-        </g>
-      `;
-    });
-    legendSvg += `</g>`;
-    svg += legendSvg;
-  }
-
   svg += `</svg>`;
   return svg;
 }

@@ -9,15 +9,11 @@ The app renders every Johnson solid in a single 3D scene, colors faces by inferr
 - Browse all 92 Johnson solids in a single overview.
 - Hover a solid to see its ID, name, and topological counts: vertices, edges, faces, and Euler characteristic.
 - Drag individual solids to inspect them without moving the whole scene.
-- Click a solid to focus the camera on it.
+- Pan the poster from empty space and zoom with the mouse wheel.
 - Toggle auto-rotation, background mode, palette intensity, component variants, and face opacity.
+- Choose a poster layout ratio separately from export so the live poster and the SVG use the same solid arrangement.
 - View an unfolded net for every solid.
-- Export the full poster as SVG in multiple output sizes:
-  - Original pixel scale
-  - ISO A0
-  - ISO A1
-  - Arch E
-  - Arch D
+- Export the current poster layout as SVG using only the paper sizes that match the selected layout ratio.
 
 ## Tech Stack
 
@@ -89,8 +85,17 @@ The result is used both in the live UI and in SVG export.
 
 - Node.js 20.19+ recommended
 - npm
+- WSL recommended on Windows
 
 ### Install
+
+If `nvm` is available, align your shell to the version pinned in `.nvmrc` first:
+
+```bash
+nvm use
+```
+
+On Windows, run installation and all `npm run ...` commands from WSL so native dependencies are installed for the same platform you are using to run the app.
 
 ```bash
 npm install
@@ -105,6 +110,10 @@ npm run dev
 The app starts on [http://localhost:3000](http://localhost:3000).
 
 ### WSL note
+
+On Windows, prefer a full WSL workflow for this repository: run `nvm use`, `npm install`, and all `npm run ...` commands inside WSL.
+
+Do not mix Windows-installed `node_modules` with WSL execution, or the reverse, because native Vite and Rolldown dependencies can break when install and run happen on different platforms.
 
 If you run the dev server inside WSL while editing files on the Windows filesystem, use the WSL machine IP in the browser for the most reliable live reload behavior.
 
@@ -227,6 +236,7 @@ Recommended repository settings for an open-source default branch:
 
 - No runtime environment variables are required to run the current application locally.
 - Use Node.js 20.19 or newer. The repository also includes [.nvmrc](.nvmrc) for local version alignment.
+- If `nvm` is installed, run `nvm use` before local installs, linting, tests, builds, or dev-server startup.
 
 ## License / Data Attribution
 
