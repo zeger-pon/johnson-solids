@@ -20,6 +20,17 @@ const themePresets = [
   { id: 'blueprint', label: 'Blueprint', baseColor: '#8fd3ff', paletteMode: 'soft' as PaletteMode, backgroundMode: 'dark' as BackgroundMode, usePrimitiveColors: false },
 ] as const;
 
+function formatBuildTimestamp(isoString: string) {
+  const [datePart, timePart] = isoString.split('T');
+  if (!datePart || !timePart) {
+    return isoString;
+  }
+
+  return `${datePart} ${timePart.slice(0, 5)} UTC`;
+}
+
+const buildTimestampLabel = `Updated: ${formatBuildTimestamp(__BUILD_TIME__)}`;
+
 function NetViewer({ 
   solid, 
   compact = false, 
@@ -664,6 +675,11 @@ export default function App() {
     : backgroundMode === 'dark'
     ? 'text-neutral-300 border-neutral-700/70 bg-neutral-900/30'
     : 'text-neutral-500 border-neutral-200 bg-neutral-50/80';
+  const popoverDividerClass = isBlueprintTheme
+    ? 'border-[#4f8fc5]/60'
+    : backgroundMode === 'dark'
+    ? 'border-neutral-700'
+    : 'border-neutral-200';
   const exportButtonClass = isBlueprintTheme
     ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60'
     : backgroundMode === 'dark'
@@ -687,6 +703,9 @@ export default function App() {
             <div className={`absolute top-full left-0 mt-4 w-80 backdrop-blur-xl border p-5 rounded-2xl shadow-2xl z-[100000] ${popoverClass}`}>
               <p className={`leading-relaxed text-sm ${overlaySoftTextClass}`}>
                 In 1966, Norman Johnson found 92 convex polyhedra made only of regular polygons that didn't belong to any known family. He guessed that was all of them. In 1969, Victor Zalgaller proved that there are exactly 92.
+              </p>
+              <p className={`mt-3 border-t pt-3 text-xs font-medium tracking-wide ${overlayMutedClass} ${popoverDividerClass}`}>
+                {buildTimestampLabel}
               </p>
             </div>
           )}

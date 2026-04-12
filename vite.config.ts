@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const buildTimestampIso = new Date().toISOString();
+
 function manualChunks(id: string) {
   if (id.includes('/src/data/')) {
     return 'solid-data';
@@ -48,6 +50,9 @@ function manualChunks(id: string) {
 
 export default defineConfig(() => {
   return {
+    define: {
+      __BUILD_TIME__: JSON.stringify(buildTimestampIso),
+    },
     plugins: [react(), tailwindcss()],
     build: {
       // After vendor splitting, the remaining large chunk is three.js core itself.
