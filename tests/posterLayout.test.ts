@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSvgPosterLayout, defaultPosterLayoutItemCount, defaultPosterLayoutPresetId, getExportPapersForLayout, getPosterLayoutCalibrationReport, getPosterLayoutPreset, posterLayoutPresets, svgPosterCardLayout } from '../src/utils/posterLayout';
+import { buildSvgPosterLayout, defaultPosterLayoutItemCount, defaultPosterLayoutPresetId, getExportPaperGroupsForLayout, getExportPapersForLayout, getPosterLayoutCalibrationReport, getPosterLayoutPreset, posterLayoutPresets, svgPosterCardLayout } from '../src/utils/posterLayout';
 
 describe('posterLayout presets', () => {
   it('keeps an explicit default preset independent of dropdown ordering', () => {
@@ -64,11 +64,33 @@ describe('posterLayout presets', () => {
     expect(exportPresetIds).toEqual(['original']);
   });
 
+  it('groups generic ratio exports under current poster bounds only', () => {
+    const exportGroups = getExportPaperGroupsForLayout('ratio-1-1');
+
+    expect(exportGroups).toHaveLength(1);
+    expect(exportGroups[0].id).toBe('original');
+    expect(exportGroups[0].presets.map((preset) => preset.id)).toEqual(['original']);
+  });
+
   it('keeps regional paper presets for named paper-family layouts', () => {
     const exportPresetIds = getExportPapersForLayout('iso-landscape').map((preset) => preset.id);
 
     expect(exportPresetIds).toEqual([
       'original',
+      'a0-landscape',
+      'a1-landscape',
+      'a2-landscape',
+      'a3-landscape',
+      'a4-landscape',
+    ]);
+  });
+
+  it('groups named paper-family exports into current bounds and matching sizes', () => {
+    const exportGroups = getExportPaperGroupsForLayout('iso-landscape');
+
+    expect(exportGroups.map((group) => group.id)).toEqual(['original', 'a-series-landscape']);
+    expect(exportGroups[0].presets.map((preset) => preset.id)).toEqual(['original']);
+    expect(exportGroups[1].presets.map((preset) => preset.id)).toEqual([
       'a0-landscape',
       'a1-landscape',
       'a2-landscape',

@@ -9,7 +9,7 @@ import { generateSVGForLayout } from './utils/svgExport';
 import { buildPrimitivePalette, getComponentColor, getFaceBaseColor, getNetLineColor, getThemeBaseColor, shadeFace, PaletteMode, BackgroundMode, familyRules } from './utils/colorUtils';
 import { formatHex, converter } from 'culori';
 import { computePosterOrientation } from './utils/orientation';
-import { buildScreenPosterLayout, defaultPosterLayoutPresetId, getExportPapersForLayout, getPosterLayoutPreset, posterLayoutPresets, SvgPaperPreset } from './utils/posterLayout';
+import { buildScreenPosterLayout, defaultPosterLayoutPresetId, getExportPaperGroupsForLayout, getPosterLayoutPreset, posterLayoutPresets, SvgPaperPreset, SvgPaperPresetGroup } from './utils/posterLayout';
 
 const themePresets = [
   { id: 'poster-amber', label: 'Poster Amber', baseColor: '#ff9900', paletteMode: 'balanced' as PaletteMode, backgroundMode: 'light' as BackgroundMode, usePrimitiveColors: true },
@@ -491,6 +491,7 @@ export default function App() {
   const [draggingSolidId, setDraggingSolidId] = useState<string | null>(null);
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const [isAutoRotateInfoOpen, setIsAutoRotateInfoOpen] = useState(false);
   const [isVariantsInfoOpen, setIsVariantsInfoOpen] = useState(false);
   const [baseColor, setBaseColor] = useState('#ff9900');
   const [paletteMode, setPaletteMode] = useState<'soft' | 'balanced' | 'vivid'>('balanced');
@@ -576,7 +577,7 @@ export default function App() {
     []
   );
   const screenPosterLayout = useMemo(() => buildScreenPosterLayout(solids.length, selectedLayoutPresetId), [selectedLayoutPresetId]);
-  const exportPaperPresets = useMemo(() => getExportPapersForLayout(selectedLayoutPresetId), [selectedLayoutPresetId]);
+  const exportPaperPresetGroups = useMemo(() => getExportPaperGroupsForLayout(selectedLayoutPresetId), [selectedLayoutPresetId]);
   const hasMatchingPaperPresets = selectedLayoutPreset.paperPresets.length > 0;
   const homeCameraDistance = 110 + Math.max(0, screenPosterLayout.cols - 19) * 10 + Math.max(0, screenPosterLayout.rows - 8) * 30;
 
@@ -601,7 +602,7 @@ export default function App() {
 
   const handleExportSVG = (preset: SvgPaperPreset) => {
     const cameraQuat = cameraQuatRef.current.clone();
-    const svgString = generateSVGForLayout(selectedLayoutPreset.id, preset.pageWidth, preset.pageHeight, baseColor, paletteMode, backgroundMode, usePrimitiveColors, instanceVariants, faceOpacity, rotationsRef.current, cameraQuat);
+    const svgString = generateSVGForLayout(selectedLayoutPreset.id, preset.outputWidth, preset.outputHeight, baseColor, paletteMode, backgroundMode, usePrimitiveColors, instanceVariants, faceOpacity, rotationsRef.current, cameraQuat);
     const blob = new Blob([svgString], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -658,6 +659,11 @@ export default function App() {
     : backgroundMode === 'dark'
     ? 'text-neutral-400 border-neutral-700 bg-neutral-900/50'
     : 'text-neutral-500 border-neutral-200 bg-neutral-50';
+  const exportGroupHeaderClass = isBlueprintTheme
+    ? 'text-sky-100/80 border-[#4f8fc5]/60 bg-[#0d355d]/60'
+    : backgroundMode === 'dark'
+    ? 'text-neutral-300 border-neutral-700/70 bg-neutral-900/30'
+    : 'text-neutral-500 border-neutral-200 bg-neutral-50/80';
   const exportButtonClass = isBlueprintTheme
     ? 'text-sky-50 hover:bg-[#184b7c] border-[#4f8fc5]/60'
     : backgroundMode === 'dark'
@@ -687,15 +693,33 @@ export default function App() {
         </div>
         
         <div className="flex items-center gap-8">
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input 
-              type="checkbox" 
-              checked={isAnimating} 
-              onChange={(e) => setIsAnimating(e.target.checked)}
-              className={`w-4 h-4 text-orange-500 rounded focus:ring-orange-500 focus:ring-2 ${isBlueprintTheme ? 'bg-[#0d355d] border-[#5ea6da]' : backgroundMode === 'dark' ? 'bg-neutral-800 border-neutral-700' : 'bg-white border-neutral-300'}`}
-            />
-            <span className={`text-xs font-bold uppercase tracking-wider ${overlayMutedClass}`}>Auto-rotate</span>
-          </label>
+          <div className="flex items-center gap-2 relative">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input 
+                type="checkbox" 
+                checked={isAnimating} 
+                onChange={(e) => setIsAnimating(e.target.checked)}
+                className={`w-4 h-4 text-orange-500 rounded focus:ring-orange-500 focus:ring-2 ${isBlueprintTheme ? 'bg-[#0d355d] border-[#5ea6da]' : backgroundMode === 'dark' ? 'bg-neutral-800 border-neutral-700' : 'bg-white border-neutral-300'}`}
+              />
+              <span className={`text-xs font-bold uppercase tracking-wider ${overlayMutedClass}`}>Auto-rotate</span>
+            </label>
+            <button
+              type="button"
+              aria-label="Explain auto-rotate"
+              onClick={() => setIsAutoRotateInfoOpen((open) => !open)}
+              className={`transition-colors ${isBlueprintTheme ? 'text-sky-200/70 hover:text-sky-50' : backgroundMode === 'dark' ? 'text-neutral-500 hover:text-white' : 'text-neutral-400 hover:text-neutral-900'}`}
+            >
+              <Info size={14} />
+            </button>
+
+            {isAutoRotateInfoOpen && (
+              <div className={`absolute top-full right-0 mt-3 w-72 backdrop-blur-xl border p-4 rounded-2xl shadow-2xl z-[100000] ${popoverClass}`}>
+                <p className={`leading-relaxed text-xs ${overlaySoftTextClass}`}>
+                  When auto-rotate is off, solids settle into their stable poster orientation for an optimal poster view.
+                </p>
+              </div>
+            )}
+          </div>
           <div className={`w-px h-4 ${isBlueprintTheme ? 'bg-[#4f8fc5]' : backgroundMode === 'dark' ? 'bg-neutral-800' : 'bg-neutral-300'}`}></div>
           <div className="flex items-center gap-2">
             <label className={`text-xs font-bold uppercase tracking-wider ${overlayMutedClass}`}>Theme</label>
@@ -836,19 +860,26 @@ export default function App() {
                   <div className="text-xs font-bold uppercase tracking-wider">{hasMatchingPaperPresets ? 'Matching Paper Sizes' : 'Available Exports'}</div>
                   <p className={`mt-1 text-xs normal-case tracking-normal ${exportMenuIntroClass}`}>
                     {hasMatchingPaperPresets
-                      ? `Current layout: ${selectedLayoutPreset.label}. Export the same poster arrangement to a compatible print size.`
-                      : `Current layout: ${selectedLayoutPreset.label}. This is a generic ratio layout, so Original SVG is the only export option in this menu.`}
+                      ? `Current layout: ${selectedLayoutPreset.label}. Output size changes the final SVG dimensions but keeps the same poster arrangement.`
+                      : `Current layout: ${selectedLayoutPreset.label}. This is a generic ratio layout, so only the current poster bounds are available here.`}
                   </p>
                 </div>
-                {exportPaperPresets.map((preset, presetIndex) => (
-                  <button
-                    key={preset.id}
-                    onClick={() => handleExportSVG(preset)}
-                    className={`w-full text-left px-4 py-3 text-sm transition-colors ${presetIndex < exportPaperPresets.length - 1 ? 'border-b' : ''} ${exportButtonClass}`}
-                  >
-                    <div className="font-semibold">{preset.label}</div>
-                    <div className={`mt-0.5 text-xs ${exportMenuIntroClass}`}>{preset.detail}</div>
-                  </button>
+                {exportPaperPresetGroups.map((group: SvgPaperPresetGroup, groupIndex) => (
+                  <div key={group.id} className={groupIndex > 0 ? `border-t ${isBlueprintTheme ? 'border-[#4f8fc5]/60' : backgroundMode === 'dark' ? 'border-neutral-700/70' : 'border-neutral-200'}` : ''}>
+                    <div className={`px-4 py-2 border-b ${exportGroupHeaderClass}`}>
+                      <div className="text-[11px] font-bold uppercase tracking-wider">{group.label}</div>
+                    </div>
+                    {group.presets.map((preset, presetIndex) => (
+                      <button
+                        key={preset.id}
+                        onClick={() => handleExportSVG(preset)}
+                        className={`w-full text-left px-4 py-3 text-sm transition-colors ${presetIndex < group.presets.length - 1 ? 'border-b' : ''} ${exportButtonClass}`}
+                      >
+                        <div className="font-semibold">{preset.label}</div>
+                        <div className={`mt-0.5 text-xs ${exportMenuIntroClass}`}>{preset.detail}</div>
+                      </button>
+                    ))}
+                  </div>
                 ))}
               </div>
             )}

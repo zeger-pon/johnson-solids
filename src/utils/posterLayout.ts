@@ -2,9 +2,16 @@ export interface SvgPaperPreset {
   id: string;
   label: string;
   detail: string;
-  pageWidth?: string;
-  pageHeight?: string;
+  outputWidth?: string;
+  outputHeight?: string;
   fileSuffix: string;
+}
+
+export interface SvgPaperPresetGroup {
+  id: string;
+  label: string;
+  description: string;
+  presets: SvgPaperPreset[];
 }
 
 export interface PosterLayoutCalibrationResult {
@@ -25,6 +32,7 @@ export interface PosterLayoutPreset {
   label: string;
   description: string;
   columnCount: number;
+  paperPresetGroups: SvgPaperPresetGroup[];
   paperPresets: SvgPaperPreset[];
   calibration: PosterLayoutCalibrationResult;
 }
@@ -37,10 +45,10 @@ interface PosterLayoutPresetDefinition {
   columnCountAdjustment?: number;
   minColumns?: number;
   maxColumns?: number;
-  paperPresets: SvgPaperPreset[];
+  paperPresetGroups: SvgPaperPresetGroup[];
 }
 
-const noPaperPresets: SvgPaperPreset[] = [];
+const noPaperPresetGroups: SvgPaperPresetGroup[] = [];
 
 export const defaultPosterLayoutItemCount = 92;
 
@@ -71,31 +79,70 @@ const originalSvgExportPreset: SvgPaperPreset = {
   fileSuffix: 'original',
 };
 
+const originalSvgExportPresetGroup: SvgPaperPresetGroup = {
+  id: 'original',
+  label: 'Current Poster Bounds',
+  description: 'Export the current poster arrangement without fitting it to a named paper size.',
+  presets: [originalSvgExportPreset],
+};
+
 const isoPortraitPaperPresets: SvgPaperPreset[] = [
-  { id: 'a0-portrait', label: 'A0', detail: '841 × 1189 mm', pageWidth: '841mm', pageHeight: '1189mm', fileSuffix: 'a0-portrait' },
-  { id: 'a1-portrait', label: 'A1', detail: '594 × 841 mm', pageWidth: '594mm', pageHeight: '841mm', fileSuffix: 'a1-portrait' },
-  { id: 'a2-portrait', label: 'A2', detail: '420 × 594 mm', pageWidth: '420mm', pageHeight: '594mm', fileSuffix: 'a2-portrait' },
-  { id: 'a3-portrait', label: 'A3', detail: '297 × 420 mm', pageWidth: '297mm', pageHeight: '420mm', fileSuffix: 'a3-portrait' },
-  { id: 'a4-portrait', label: 'A4', detail: '210 × 297 mm', pageWidth: '210mm', pageHeight: '297mm', fileSuffix: 'a4-portrait' },
+  { id: 'a0-portrait', label: 'A0', detail: '841 × 1189 mm', outputWidth: '841mm', outputHeight: '1189mm', fileSuffix: 'a0-portrait' },
+  { id: 'a1-portrait', label: 'A1', detail: '594 × 841 mm', outputWidth: '594mm', outputHeight: '841mm', fileSuffix: 'a1-portrait' },
+  { id: 'a2-portrait', label: 'A2', detail: '420 × 594 mm', outputWidth: '420mm', outputHeight: '594mm', fileSuffix: 'a2-portrait' },
+  { id: 'a3-portrait', label: 'A3', detail: '297 × 420 mm', outputWidth: '297mm', outputHeight: '420mm', fileSuffix: 'a3-portrait' },
+  { id: 'a4-portrait', label: 'A4', detail: '210 × 297 mm', outputWidth: '210mm', outputHeight: '297mm', fileSuffix: 'a4-portrait' },
 ];
+
+const isoPortraitPaperPresetGroup: SvgPaperPresetGroup = {
+  id: 'a-series-portrait',
+  label: 'A-Series Portrait Sizes',
+  description: 'Scale the current poster arrangement into a matching EU A-series portrait sheet.',
+  presets: isoPortraitPaperPresets,
+};
 
 const isoLandscapePaperPresets: SvgPaperPreset[] = [
-  { id: 'a0-landscape', label: 'A0 Landscape', detail: '1189 × 841 mm', pageWidth: '1189mm', pageHeight: '841mm', fileSuffix: 'a0-landscape' },
-  { id: 'a1-landscape', label: 'A1 Landscape', detail: '841 × 594 mm', pageWidth: '841mm', pageHeight: '594mm', fileSuffix: 'a1-landscape' },
-  { id: 'a2-landscape', label: 'A2 Landscape', detail: '594 × 420 mm', pageWidth: '594mm', pageHeight: '420mm', fileSuffix: 'a2-landscape' },
-  { id: 'a3-landscape', label: 'A3 Landscape', detail: '420 × 297 mm', pageWidth: '420mm', pageHeight: '297mm', fileSuffix: 'a3-landscape' },
-  { id: 'a4-landscape', label: 'A4 Landscape', detail: '297 × 210 mm', pageWidth: '297mm', pageHeight: '210mm', fileSuffix: 'a4-landscape' },
+  { id: 'a0-landscape', label: 'A0 Landscape', detail: '1189 × 841 mm', outputWidth: '1189mm', outputHeight: '841mm', fileSuffix: 'a0-landscape' },
+  { id: 'a1-landscape', label: 'A1 Landscape', detail: '841 × 594 mm', outputWidth: '841mm', outputHeight: '594mm', fileSuffix: 'a1-landscape' },
+  { id: 'a2-landscape', label: 'A2 Landscape', detail: '594 × 420 mm', outputWidth: '594mm', outputHeight: '420mm', fileSuffix: 'a2-landscape' },
+  { id: 'a3-landscape', label: 'A3 Landscape', detail: '420 × 297 mm', outputWidth: '420mm', outputHeight: '297mm', fileSuffix: 'a3-landscape' },
+  { id: 'a4-landscape', label: 'A4 Landscape', detail: '297 × 210 mm', outputWidth: '297mm', outputHeight: '210mm', fileSuffix: 'a4-landscape' },
 ];
+
+const isoLandscapePaperPresetGroup: SvgPaperPresetGroup = {
+  id: 'a-series-landscape',
+  label: 'A-Series Landscape Sizes',
+  description: 'Scale the current poster arrangement into a matching EU A-series landscape sheet.',
+  presets: isoLandscapePaperPresets,
+};
 
 const archPortraitPaperPresets: SvgPaperPreset[] = [
-  { id: 'arch-d-portrait', label: 'Arch D', detail: '24 × 36 in', pageWidth: '24in', pageHeight: '36in', fileSuffix: 'arch-d-portrait' },
-  { id: 'arch-e-portrait', label: 'Arch E', detail: '36 × 48 in', pageWidth: '36in', pageHeight: '48in', fileSuffix: 'arch-e-portrait' },
+  { id: 'arch-d-portrait', label: 'Arch D', detail: '24 × 36 in', outputWidth: '24in', outputHeight: '36in', fileSuffix: 'arch-d-portrait' },
+  { id: 'arch-e-portrait', label: 'Arch E', detail: '36 × 48 in', outputWidth: '36in', outputHeight: '48in', fileSuffix: 'arch-e-portrait' },
 ];
 
+const archPortraitPaperPresetGroup: SvgPaperPresetGroup = {
+  id: 'arch-portrait',
+  label: 'Arch Portrait Sizes',
+  description: 'Scale the current poster arrangement into a matching US architectural portrait sheet.',
+  presets: archPortraitPaperPresets,
+};
+
 const archLandscapePaperPresets: SvgPaperPreset[] = [
-  { id: 'arch-d-landscape', label: 'Arch D Landscape', detail: '36 × 24 in', pageWidth: '36in', pageHeight: '24in', fileSuffix: 'arch-d-landscape' },
-  { id: 'arch-e-landscape', label: 'Arch E Landscape', detail: '48 × 36 in', pageWidth: '48in', pageHeight: '36in', fileSuffix: 'arch-e-landscape' },
+  { id: 'arch-d-landscape', label: 'Arch D Landscape', detail: '36 × 24 in', outputWidth: '36in', outputHeight: '24in', fileSuffix: 'arch-d-landscape' },
+  { id: 'arch-e-landscape', label: 'Arch E Landscape', detail: '48 × 36 in', outputWidth: '48in', outputHeight: '36in', fileSuffix: 'arch-e-landscape' },
 ];
+
+const archLandscapePaperPresetGroup: SvgPaperPresetGroup = {
+  id: 'arch-landscape',
+  label: 'Arch Landscape Sizes',
+  description: 'Scale the current poster arrangement into a matching US architectural landscape sheet.',
+  presets: archLandscapePaperPresets,
+};
+
+function flattenPaperPresetGroups(paperPresetGroups: SvgPaperPresetGroup[]) {
+  return paperPresetGroups.flatMap((group) => group.presets);
+}
 
 const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
   {
@@ -103,7 +150,7 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     label: 'Arch Portrait (US)',
     description: 'Tall poster arrangement tuned for US architectural portrait sheets.',
     targetAspectRatio: 2 / 3,
-    paperPresets: archPortraitPaperPresets,
+    paperPresetGroups: [archPortraitPaperPresetGroup],
   },
   {
     id: 'iso-portrait',
@@ -111,7 +158,7 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Portrait arrangement tuned for EU A-series portrait paper sizes.',
     targetAspectRatio: 1 / Math.sqrt(2),
     columnCountAdjustment: 1,
-    paperPresets: isoPortraitPaperPresets,
+    paperPresetGroups: [isoPortraitPaperPresetGroup],
   },
   {
     id: 'iso-landscape',
@@ -119,7 +166,7 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Wide arrangement tuned for EU A-series landscape paper sizes.',
     targetAspectRatio: Math.sqrt(2),
     columnCountAdjustment: 2,
-    paperPresets: isoLandscapePaperPresets,
+    paperPresetGroups: [isoLandscapePaperPresetGroup],
   },
   {
     id: 'arch-landscape',
@@ -127,14 +174,14 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Extra-wide arrangement tuned for US architectural landscape sheets.',
     targetAspectRatio: 3 / 2,
     columnCountAdjustment: 1,
-    paperPresets: archLandscapePaperPresets,
+    paperPresetGroups: [archLandscapePaperPresetGroup],
   },
   {
     id: 'ratio-1-1',
     label: '1:1 Square',
     description: 'Balanced square-style poster layout with no tied paper family.',
     targetAspectRatio: 1,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-1-2',
@@ -142,28 +189,28 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Very tall portrait ratio for narrow poster compositions.',
     targetAspectRatio: 1 / 2,
     columnCountAdjustment: 1,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-2-1',
     label: '2:1 Panorama',
     description: 'Very wide landscape ratio for panoramic poster compositions.',
     targetAspectRatio: 2,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-2-3',
     label: '2:3 Portrait',
     description: 'Classic tall print ratio with no tied paper family.',
     targetAspectRatio: 2 / 3,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-3-4',
     label: '3:4 Portrait',
     description: 'Common portrait ratio between classic print and A-series layouts.',
     targetAspectRatio: 3 / 4,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-4-3',
@@ -171,7 +218,7 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Classic landscape ratio with no tied paper family.',
     targetAspectRatio: 4 / 3,
     columnCountAdjustment: 1,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
   {
     id: 'ratio-16-9',
@@ -179,7 +226,7 @@ const posterLayoutPresetDefinitions: PosterLayoutPresetDefinition[] = [
     description: 'Wide-screen landscape ratio with no tied paper family.',
     targetAspectRatio: 16 / 9,
     columnCountAdjustment: 2,
-    paperPresets: noPaperPresets,
+    paperPresetGroups: noPaperPresetGroups,
   },
 ];
 
@@ -270,7 +317,8 @@ export const posterLayoutPresets: PosterLayoutPreset[] = posterLayoutPresetDefin
     label: preset.label,
     description: preset.description,
     columnCount: calibration.columnCount,
-    paperPresets: preset.paperPresets,
+    paperPresetGroups: preset.paperPresetGroups,
+    paperPresets: flattenPaperPresetGroups(preset.paperPresetGroups),
     calibration,
   };
 });
@@ -282,7 +330,11 @@ export function getPosterLayoutPreset(layoutPresetId?: string) {
 }
 
 export function getExportPapersForLayout(layoutPresetId?: string) {
-  return [originalSvgExportPreset, ...getPosterLayoutPreset(layoutPresetId).paperPresets];
+  return flattenPaperPresetGroups(getExportPaperGroupsForLayout(layoutPresetId));
+}
+
+export function getExportPaperGroupsForLayout(layoutPresetId?: string) {
+  return [originalSvgExportPresetGroup, ...getPosterLayoutPreset(layoutPresetId).paperPresetGroups];
 }
 
 export function buildScreenPosterLayout(totalItems: number, layoutPresetId?: string) {

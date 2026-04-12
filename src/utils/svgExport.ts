@@ -45,8 +45,8 @@ function buildRoundedRectPath(x: number, y: number, width: number, height: numbe
 }
 
 export function generateSVG(
-  pageWidth?: string, 
-  pageHeight?: string, 
+  outputWidth?: string, 
+  outputHeight?: string, 
   baseColorHex: string = '#ff9900', 
   paletteMode: PaletteMode = 'balanced',
   backgroundMode: BackgroundMode = 'light',
@@ -58,8 +58,8 @@ export function generateSVG(
 ) {
   return generateSVGForLayout(
     defaultPosterLayoutPresetId,
-    pageWidth,
-    pageHeight,
+    outputWidth,
+    outputHeight,
     baseColorHex,
     paletteMode,
     backgroundMode,
@@ -73,8 +73,8 @@ export function generateSVG(
 
 export function generateSVGForLayout(
   layoutPresetId: string = defaultPosterLayoutPresetId,
-  pageWidth?: string,
-  pageHeight?: string,
+  outputWidth?: string,
+  outputHeight?: string,
   baseColorHex: string = '#ff9900',
   paletteMode: PaletteMode = 'balanced',
   backgroundMode: BackgroundMode = 'light',
@@ -94,9 +94,9 @@ export function generateSVGForLayout(
   const posterLayout = buildSvgPosterLayout(solids.length, layoutPresetId);
   const { cols, cardWidth, cardHeight, spacingX, spacingY, width, height } = posterLayout;
   
-  // The poster composition stays fixed; pageWidth/pageHeight only define the exported paper size.
-  const outWidth = pageWidth || `${width + 200}`;
-  const outHeight = pageHeight || `${height + 200}`;
+  // The poster composition stays fixed; outputWidth/outputHeight only size the outer SVG.
+  const outWidth = outputWidth || `${width + 200}`;
+  const outHeight = outputHeight || `${height + 200}`;
   
   const bgColor = isBlueprintTheme ? '#0b2d4d' : backgroundMode === 'dark' ? '#050505' : '#f5f5f5';
   const textColor = isBlueprintTheme ? '#eef7ff' : backgroundMode === 'dark' ? '#ffffff' : '#171717';
@@ -262,12 +262,14 @@ export function generateSVGForLayout(
       const ux = v1.x - v0.x, uy = v1.y - v0.y, uz = v1.z - v0.z;
       const vx = v2.x - v0.x, vy = v2.y - v0.y, vz = v2.z - v0.z;
       
-      let nx = uy * vz - uz * vy;
-      let ny = uz * vx - ux * vz;
-      let nz = ux * vy - uy * vx;
+      const rawNx = uy * vz - uz * vy;
+      const rawNy = uz * vx - ux * vz;
+      const rawNz = ux * vy - uy * vx;
       
-      const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
-      if (len > 0) { nx /= len; ny /= len; nz /= len; }
+      const len = Math.sqrt(rawNx * rawNx + rawNy * rawNy + rawNz * rawNz);
+      const nx = len > 0 ? rawNx / len : rawNx;
+      const ny = len > 0 ? rawNy / len : rawNy;
+      const nz = len > 0 ? rawNz / len : rawNz;
       
       const pts2D = pts3D.map(p => ({ x: p.x * solidScale, y: -p.y * solidScale }));
       return { pts2D, depth, nx, ny, nz, faceIdx };
