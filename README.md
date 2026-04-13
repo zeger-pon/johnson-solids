@@ -4,6 +4,8 @@ Interactive poster-style explorer for all 92 Johnson solids, built with React, T
 
 Johnson Solids renders every Johnson solid in a single poster-style scene, colors faces by inferred primitive families, shows an unfolded 2D net for each solid, and can export the full layout as print-ready SVG.
 
+Production: [https://johnson-solids.pages.dev/](https://johnson-solids.pages.dev/)
+
 ## Highlights
 
 - Browse all 92 Johnson solids in a single overview.

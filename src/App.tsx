@@ -685,6 +685,11 @@ export default function App() {
     : backgroundMode === 'dark'
     ? 'text-white hover:bg-neutral-700 border-neutral-700/50'
     : 'text-neutral-900 hover:bg-neutral-50 border-neutral-200';
+  const infoLinkClass = isBlueprintTheme
+    ? 'text-sky-100 hover:text-sky-50'
+    : backgroundMode === 'dark'
+    ? 'text-neutral-200 hover:text-white'
+    : 'text-neutral-700 hover:text-neutral-900';
 
   return (
     <div className={`w-full h-screen font-sans overflow-hidden relative ${pageShellClass}`}>
@@ -703,6 +708,17 @@ export default function App() {
             <div className={`absolute top-full left-0 mt-4 w-80 backdrop-blur-xl border p-5 rounded-2xl shadow-2xl z-[100000] ${popoverClass}`}>
               <p className={`leading-relaxed text-sm ${overlaySoftTextClass}`}>
                 In 1966, Norman Johnson found 92 convex polyhedra made only of regular polygons that didn't belong to any known family. He guessed that was all of them. In 1969, Victor Zalgaller proved that there are exactly 92.
+              </p>
+              <p className={`mt-3 text-xs ${overlayMutedClass}`}>
+                Source and project repo:{' '}
+                <a
+                  href="https://github.com/zeger-pon/johnson-solids/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`underline decoration-current underline-offset-2 transition-colors ${infoLinkClass}`}
+                >
+                  github.com/zeger-pon/johnson-solids
+                </a>
               </p>
               <p className={`mt-3 border-t pt-3 text-xs font-medium tracking-wide ${overlayMutedClass} ${popoverDividerClass}`}>
                 {buildTimestampLabel}
