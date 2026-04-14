@@ -92,7 +92,7 @@ The result is used both in the live UI and in SVG export.
 
 - title cards,
 - 3D solid renderings,
-- unfolded nets.
+- nets.
 
 The selected layout preset controls the poster arrangement. Export width and height only size the outer SVG output; they do not trigger a separate reflow of the poster.
 

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Interactive poster-style explorer for all 92 Johnson solids.",
   "license": "MIT",
-  "homepage": "https://github.com/zeger-pon/johnson-solids#readme",
+  "homepage": "https://johnson-solids.pages.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zeger-pon/johnson-solids.git"
