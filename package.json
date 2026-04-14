@@ -47,7 +47,7 @@
     "culori": "^4.0.2",
     "lucide-react": "^0.546.0",
     "polyhedra": "^1.0.0",
-    "react": "^19.0.0",
+    "react": "^19.2.5",
     "react-dom": "^19.0.0",
     "three": "^0.183.2"
   },
